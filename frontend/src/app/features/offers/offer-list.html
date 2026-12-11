@@ -1,0 +1,79 @@
+<section class="list-hero">
+  <div class="container text-center">
+    <h1 class="list-title">Trouvez votre prochaine opportunité</h1>
+    <nav aria-label="Fil d'Ariane" class="crumbs mb-4">
+      <a routerLink="/">Accueil</a><i class="bi bi-chevron-double-right" aria-hidden="true"></i><span aria-current="page">Offres</span>
+    </nav>
+
+    <form class="search-bar mx-auto" [formGroup]="form" (ngSubmit)="search()" role="search">
+      <label class="search-field">
+        <i class="bi bi-search" aria-hidden="true"></i>
+        <span class="visually-hidden">Mot-clé</span>
+        <input type="search" formControlName="keyword" placeholder="Intitulé, compétence…" />
+      </label>
+      <label class="search-field">
+        <i class="bi bi-geo-alt" aria-hidden="true"></i>
+        <span class="visually-hidden">Ville</span>
+        <input type="search" formControlName="location" placeholder="Ville ou télétravail" />
+      </label>
+      <button type="submit" class="btn btn-primary search-submit"><i class="bi bi-search me-2" aria-hidden="true"></i>Rechercher</button>
+    </form>
+  </div>
+</section>
+
+<div class="container pb-5 list-body">
+  <div class="row g-4">
+    <aside class="col-lg-3" aria-label="Filtres">
+      <div class="card filters-card">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="h6 mb-0">Type de contrat</h2>
+            <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none clear-link" (click)="reset()">Tout effacer</button>
+          </div>
+
+          <fieldset>
+            <legend class="visually-hidden">Type de contrat</legend>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="contract" id="c-all" [checked]="activeContract() === ''" (change)="pickContract('')" />
+              <label class="form-check-label" for="c-all">Tous</label>
+            </div>
+            @for (type of contractTypes; track type) {
+              <div class="form-check d-flex justify-content-between align-items-center">
+                <span>
+                  <input class="form-check-input" type="radio" name="contract" [id]="'c-' + type" [checked]="activeContract() === type" (change)="pickContract(type)" />
+                  <label class="form-check-label" [for]="'c-' + type">{{ type | label: 'contract' }}</label>
+                </span>
+                @if (counts()[type] !== undefined) {
+                  <span class="count">{{ counts()[type] }}</span>
+                }
+              </div>
+            }
+          </fieldset>
+        </div>
+      </div>
+    </aside>
+
+    <section class="col-lg-9" aria-live="polite">
+      @if (loading()) {
+        <app-loading />
+      } @else if (error(); as err) {
+        <div class="alert alert-danger" role="alert">{{ err.detail }}</div>
+      } @else if (result(); as page) {
+        @if (page.items.length) {
+          <div class="result-bar mb-4">
+            <p class="mb-0"><strong>{{ page.totalElements }}</strong>&ngsp;<span>offre(s) trouvée(s)</span></p>
+            <span class="tm-muted small">Page {{ page.page + 1 }} sur {{ page.totalPages }}</span>
+          </div>
+          <div class="row g-4 mb-4">
+            @for (offer of page.items; track offer.id) {
+              <div class="col-md-6"><app-offer-card [offer]="offer" /></div>
+            }
+          </div>
+          <app-pagination [page]="page.page" [totalPages]="page.totalPages" (pageChange)="goToPage($event)" />
+        } @else {
+          <app-empty-state icon="search" title="Aucune offre trouvée" message="Essayez d'élargir votre recherche ou d'effacer les filtres." />
+        }
+      }
+    </section>
+  </div>
+</div>

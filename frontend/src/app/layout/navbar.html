@@ -1,0 +1,73 @@
+<nav class="navbar navbar-expand-lg tm-navbar sticky-top" aria-label="Navigation principale">
+  <div class="container">
+    <a class="tm-logo" routerLink="/" (click)="closeMenus()" aria-label="TalentMatch, accueil">
+      <span class="tm-logo-mark" aria-hidden="true">T</span>
+      <span>Talent<span class="tm-logo-accent">Match</span></span>
+    </a>
+    <button
+      class="navbar-toggler border-0 shadow-none"
+      type="button"
+      aria-controls="main-menu"
+      [attr.aria-expanded]="menuOpen()"
+      aria-label="Afficher le menu"
+      (click)="toggleMenu()"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="main-menu" [class.show]="menuOpen()">
+      <ul class="navbar-nav mx-lg-auto mb-3 mb-lg-0 gap-lg-1">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenus()">Accueil</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/offres" routerLinkActive="active" (click)="closeMenus()">Offres</a>
+        </li>
+        @for (link of links(); track link.path) {
+          <li class="nav-item">
+            <a class="nav-link" [routerLink]="link.path" routerLinkActive="active" (click)="closeMenus()">{{ link.label }}</a>
+          </li>
+        }
+      </ul>
+
+      <div class="d-flex flex-wrap align-items-center gap-2">
+        @if (auth.authenticated()) {
+          <div class="dropdown">
+            <button
+              type="button"
+              class="btn btn-soft btn-sm dropdown-toggle d-flex align-items-center gap-2"
+              [attr.aria-expanded]="userMenuOpen()"
+              (click)="toggleUserMenu()"
+            >
+              <i class="bi bi-person-circle" aria-hidden="true"></i>
+              <span class="user-name text-truncate">{{ currentUser.displayName() || 'Mon compte' }}</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end" [class.show]="userMenuOpen()">
+              @if (auth.role(); as role) {
+                <li><span class="dropdown-item-text small tm-muted">{{ role | label: 'role' }}</span></li>
+                <li><hr class="dropdown-divider" /></li>
+              }
+              <li>
+                <a class="dropdown-item" routerLink="/profil" (click)="closeMenus()">
+                  <i class="bi bi-gear me-2" aria-hidden="true"></i>Mon profil
+                </a>
+              </li>
+              <li>
+                <button type="button" class="dropdown-item" (click)="logout()">
+                  <i class="bi bi-box-arrow-right me-2" aria-hidden="true"></i>Se déconnecter
+                </button>
+              </li>
+            </ul>
+          </div>
+        } @else {
+          <button type="button" class="btn btn-soft btn-sm" (click)="login()">
+            <i class="bi bi-box-arrow-in-right me-1" aria-hidden="true"></i>Se connecter
+          </button>
+          <button type="button" class="btn btn-primary btn-sm" (click)="register()">
+            <i class="bi bi-person-plus me-1" aria-hidden="true"></i>Créer un compte
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+</nav>

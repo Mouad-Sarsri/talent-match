@@ -1,0 +1,27 @@
+.drop-zone {
+  border: 2px dashed var(--bs-border-color);
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+
+  &:hover,
+  &.dragging {
+    background-color: var(--bs-primary-bg-subtle);
+    border-color: var(--bs-primary);
+  }
+}
+
+// La zone reste atteignable au clavier : le champ fichier masqué reçoit le focus.
+.drop-zone:has(+ #cv-file:focus-visible) {
+  outline: 2px solid var(--bs-primary);
+}
+
+.chip .btn-close {
+  font-size: 0.55rem;
+  vertical-align: middle;
+}
+
+.sticky-actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+}

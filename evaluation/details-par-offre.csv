@@ -1,0 +1,41 @@
+variante;offre;nb_cv;spearman;precision_at_3;ndcg_at_3
+Sémantique seule;O01;21;0.76;0.67;0.86
+Sémantique seule;O02;21;0.70;0.33;0.44
+Sémantique seule;O03;21;0.38;0.33;0.87
+Sémantique seule;O04;21;0.55;0.67;0.96
+Sémantique seule;O05;21;0.65;0.33;0.73
+Sémantique seule;O06;21;0.47;0.33;0.82
+Sémantique seule;O07;21;0.50;0.33;0.63
+Sémantique seule;O08;21;0.71;0.33;0.87
+Sémantique seule;O09;21;0.73;0.00;0.26
+Sémantique seule;O10;21;0.40;0.33;0.65
+Compétences seules;O01;21;0.78;1.00;1.00
+Compétences seules;O02;21;0.73;0.67;0.84
+Compétences seules;O03;21;0.63;0.67;1.00
+Compétences seules;O04;21;0.72;0.67;1.00
+Compétences seules;O05;21;0.59;1.00;0.86
+Compétences seules;O06;21;0.74;0.33;1.00
+Compétences seules;O07;21;0.81;0.33;1.00
+Compétences seules;O08;21;0.70;0.67;0.95
+Compétences seules;O09;21;0.69;0.33;0.92
+Compétences seules;O10;21;0.72;0.67;0.84
+Expérience seule;O01;21;n/d;0.00;0.08
+Expérience seule;O02;21;n/d;0.00;0.00
+Expérience seule;O03;21;0.22;0.00;0.12
+Expérience seule;O04;21;n/d;0.00;0.00
+Expérience seule;O05;21;0.30;0.33;0.14
+Expérience seule;O06;21;n/d;0.00;0.24
+Expérience seule;O07;21;n/d;0.00;0.12
+Expérience seule;O08;21;-0.27;0.00;0.05
+Expérience seule;O09;21;n/d;0.00;0.00
+Expérience seule;O10;21;n/d;0.67;0.53
+Combinaison complète (0,6 / 0,3 / 0,1);O01;21;0.82;1.00;1.00
+Combinaison complète (0,6 / 0,3 / 0,1);O02;21;0.75;0.67;0.76
+Combinaison complète (0,6 / 0,3 / 0,1);O03;21;0.64;0.33;0.87
+Combinaison complète (0,6 / 0,3 / 0,1);O04;21;0.71;0.67;1.00
+Combinaison complète (0,6 / 0,3 / 0,1);O05;21;0.70;1.00;1.00
+Combinaison complète (0,6 / 0,3 / 0,1);O06;21;0.61;0.33;1.00
+Combinaison complète (0,6 / 0,3 / 0,1);O07;21;0.64;0.33;1.00
+Combinaison complète (0,6 / 0,3 / 0,1);O08;21;0.75;0.33;0.87
+Combinaison complète (0,6 / 0,3 / 0,1);O09;21;0.79;0.33;1.00
+Combinaison complète (0,6 / 0,3 / 0,1);O10;21;0.68;0.33;0.65

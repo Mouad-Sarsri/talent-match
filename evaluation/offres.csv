@@ -1,0 +1,11 @@
+id;titre;description;competences_obligatoires;competences_souhaitees;annees_min
+O01;Développeur Java Spring Boot;Conception et développement d'API REST pour une plateforme de gestion.;Java,Spring Boot,PostgreSQL;Docker,Angular;2
+O02;Développeur Angular;Développement d'interfaces web pour une application métier.;Angular,TypeScript;Bootstrap,Git;1
+O03;Ingénieur DevOps;Mise en place et maintenance de pipelines CI/CD et de l'infrastructure conteneurisée. Supervision des environnements de test et de production.;Docker,Kubernetes,Linux,Jenkins;Terraform,AWS,Python;3
+O04;Data Scientist;Conception de modèles de machine learning pour la prédiction et l'analyse de données clients. Préparation des jeux de données et mise en production des modèles.;Python,Pandas,Scikit-learn,SQL;TensorFlow,Docker,Power BI;2
+O05;Développeur Full Stack Java Angular senior;Pilotage technique d'une équipe de 4 développeurs et conception de l'architecture d'une application web à forte charge. Revue de code et accompagnement des juniors.;Java,Spring Boot,Angular,PostgreSQL;Docker,Kubernetes,Microservices;6
+O06;Stagiaire développeur web;Stage de fin d'études au sein d'une équipe web. Participation au développement de nouvelles fonctionnalités et aux tests, sous la supervision d'un tuteur.;HTML,CSS,JavaScript;Git,React;0
+O07;Frontend Developer React;Join our product team to build responsive web interfaces for a SaaS platform. You will work closely with designers and backend engineers.;React,JavaScript,TypeScript;Redux,Jest,Git;2
+O08;Ingénieur Data Engineer;Construction et maintenance de pipelines de données et d'entrepôts de données pour alimenter les tableaux de bord décisionnels.;Python,SQL,Spark,ETL;Airflow,Kafka,AWS;3
+O09;Développeur Backend Node.js;Développement de services backend et d'API pour une application mobile. Optimisation des performances et gestion des bases de données.;Node.js,Express,MongoDB;Docker,TypeScript,Redis;2
+O10;Chargé de support applicatif;Assistance aux utilisateurs d'une application métier, analyse des incidents et rédaction de documentation. Aucun développement requis.;;Linux,SQL,Excel;1

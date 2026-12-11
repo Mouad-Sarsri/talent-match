@@ -1,0 +1,427 @@
+// Bootstrap 5, Bootstrap Icons et les polices (Plus Jakarta Sans, DM Sans) sont chargés par angular.json.
+// Ici : le système de design TalentMatch, variante 2 « bleu » (inspirée d'un portail d'emploi clair :
+// bleu vif, fonds bleutés, cartes à angles arrondis, boutons à angles légèrement arrondis).
+
+:root {
+  // --- Jeu de couleurs
+  --tm-primary: #3d64f4;
+  --tm-primary-hover: #2f52d9;
+  --tm-primary-dark: #1f3fb8;
+  --tm-primary-soft: #e9eeff;
+  --tm-ink: #0b1f4d;
+  --tm-accent: #ffc933; // décoratif uniquement (bloc derrière l'illustration), jamais pour du texte
+  --tm-accent-soft: #fff4d1;
+  --tm-bg: #f0f5ff;
+  --tm-border: #e2e9f6;
+  --tm-text: #14264f;
+  --tm-muted: #62718f;
+  --tm-radius: 0.85rem;
+  --tm-radius-sm: 0.55rem;
+  --tm-shadow: 0 1px 2px rgba(11, 31, 77, 0.04), 0 6px 20px rgba(11, 31, 77, 0.06);
+  --tm-shadow-hover: 0 2px 4px rgba(11, 31, 77, 0.05), 0 14px 32px rgba(11, 31, 77, 0.12);
+  --tm-font-display: 'Plus Jakarta Sans Variable', 'Segoe UI', system-ui, sans-serif;
+
+  // --- Bootstrap
+  --bs-primary: var(--tm-primary);
+  --bs-primary-rgb: 61, 100, 244;
+  --bs-primary-bg-subtle: #e9eeff;
+  --bs-primary-border-subtle: #c9d6fc;
+  --bs-primary-text-emphasis: #1f3fb8;
+  --bs-link-color: var(--tm-primary);
+  --bs-link-color-rgb: 61, 100, 244;
+  --bs-link-hover-color: var(--tm-primary-hover);
+  --bs-link-hover-color-rgb: 47, 82, 217;
+  --bs-body-font-family: 'DM Sans Variable', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  --bs-body-color: var(--tm-text);
+  --bs-body-color-rgb: 20, 38, 79;
+  --bs-body-bg: #fff;
+  --bs-body-bg-rgb: 255, 255, 255;
+  --bs-secondary-color: var(--tm-muted);
+  --bs-secondary-color-rgb: 98, 113, 143;
+  --bs-border-color: var(--tm-border);
+  --bs-border-radius: 0.6rem;
+  --bs-border-radius-lg: var(--tm-radius);
+  --bs-heading-color: var(--tm-ink);
+  --bs-tertiary-bg: var(--tm-bg);
+  --bs-tertiary-bg-rgb: 240, 245, 255;
+}
+
+body {
+  font-size: 0.95rem;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6, .navbar-brand {
+  font-family: var(--tm-font-display);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+// ------------------------------------------------------------------ boutons
+.btn {
+  --bs-btn-font-weight: 600;
+  --bs-btn-border-radius: 0.6rem;
+  --bs-btn-padding-x: 1.15rem;
+  font-family: var(--bs-body-font-family);
+  transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+
+.btn-lg { --bs-btn-padding-x: 1.6rem; --bs-btn-font-size: 1rem; }
+.btn-sm { --bs-btn-padding-x: 0.9rem; }
+
+.btn-primary {
+  --bs-btn-bg: var(--tm-primary);
+  --bs-btn-border-color: var(--tm-primary);
+  --bs-btn-hover-bg: var(--tm-primary-hover);
+  --bs-btn-hover-border-color: var(--tm-primary-hover);
+  --bs-btn-active-bg: var(--tm-primary-dark);
+  --bs-btn-active-border-color: var(--tm-primary-dark);
+  --bs-btn-disabled-bg: var(--tm-primary);
+  --bs-btn-disabled-border-color: var(--tm-primary);
+  --bs-btn-focus-shadow-rgb: 61, 100, 244;
+  box-shadow: 0 8px 18px rgba(61, 100, 244, 0.28);
+}
+
+.btn-primary:hover { transform: translateY(-1px); }
+
+.btn-outline-primary {
+  --bs-btn-color: var(--tm-primary);
+  --bs-btn-border-color: var(--tm-primary);
+  --bs-btn-hover-bg: var(--tm-primary);
+  --bs-btn-hover-border-color: var(--tm-primary);
+  --bs-btn-active-bg: var(--tm-primary-dark);
+  --bs-btn-active-border-color: var(--tm-primary-dark);
+  --bs-btn-disabled-color: var(--tm-primary);
+  --bs-btn-disabled-border-color: var(--tm-primary);
+}
+
+.btn-outline-secondary {
+  --bs-btn-color: var(--tm-text);
+  --bs-btn-border-color: var(--tm-border);
+  --bs-btn-hover-bg: var(--tm-bg);
+  --bs-btn-hover-color: var(--tm-primary);
+  --bs-btn-hover-border-color: var(--tm-primary);
+  --bs-btn-active-bg: var(--tm-primary-soft);
+  --bs-btn-active-color: var(--tm-primary);
+  --bs-btn-active-border-color: var(--tm-primary);
+}
+
+// Bouton « doux » : fond bleu pâle, texte bleu (« Se connecter » dans la maquette).
+.btn-soft {
+  --bs-btn-color: var(--tm-primary);
+  --bs-btn-bg: var(--tm-primary-soft);
+  --bs-btn-border-color: var(--tm-primary-soft);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--tm-primary);
+  --bs-btn-hover-border-color: var(--tm-primary);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--tm-primary-dark);
+  --bs-btn-active-border-color: var(--tm-primary-dark);
+}
+
+// Bouton blanc (sur fond bleu : bandeau d'appel à l'action).
+.btn-white {
+  --bs-btn-color: var(--tm-primary);
+  --bs-btn-bg: #fff;
+  --bs-btn-border-color: #fff;
+  --bs-btn-hover-color: var(--tm-primary-dark);
+  --bs-btn-hover-bg: #f3f6ff;
+  --bs-btn-hover-border-color: #f3f6ff;
+  --bs-btn-active-color: var(--tm-primary-dark);
+  --bs-btn-active-bg: #e9eeff;
+  --bs-btn-active-border-color: #e9eeff;
+  box-shadow: 0 8px 18px rgba(11, 31, 77, 0.18);
+}
+
+.btn-outline-light {
+  --bs-btn-border-color: rgba(255, 255, 255, 0.55);
+}
+
+.text-bg-primary {
+  background-color: var(--tm-primary) !important;
+}
+
+// ------------------------------------------------------------------ cartes, formulaires
+.card {
+  --bs-card-border-color: var(--tm-border);
+  --bs-card-border-radius: var(--tm-radius);
+  --bs-card-inner-border-radius: calc(var(--tm-radius) - 1px);
+  --bs-card-cap-bg: #fff;
+  --bs-card-bg: #fff;
+  box-shadow: none;
+}
+
+.card.shadow-sm {
+  box-shadow: var(--tm-shadow) !important;
+}
+
+.form-control,
+.form-select {
+  background-color: var(--tm-bg);
+  border-color: var(--tm-border);
+  border-radius: 0.6rem;
+  font-size: 0.92rem;
+  padding-top: 0.55rem;
+  padding-bottom: 0.55rem;
+}
+
+.form-control::placeholder { color: #8d9ab7; }
+
+.form-control:focus,
+.form-select:focus {
+  background-color: #fff;
+  border-color: var(--tm-primary);
+  box-shadow: 0 0 0 0.25rem rgba(61, 100, 244, 0.15);
+}
+
+.form-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--tm-text);
+  margin-bottom: 0.4rem;
+}
+
+.form-check-input:checked {
+  background-color: var(--tm-primary);
+  border-color: var(--tm-primary);
+}
+
+.form-check-input:focus {
+  border-color: var(--tm-primary);
+  box-shadow: 0 0 0 0.25rem rgba(61, 100, 244, 0.15);
+}
+
+.input-group > .btn { border-radius: 0.6rem; }
+
+// Pagination : carrés sombres, page active en bleu (comme la maquette).
+.page-link {
+  --bs-pagination-color: #fff;
+  --bs-pagination-bg: var(--tm-ink);
+  --bs-pagination-border-color: var(--tm-ink);
+  --bs-pagination-hover-color: #fff;
+  --bs-pagination-hover-bg: var(--tm-primary-hover);
+  --bs-pagination-hover-border-color: var(--tm-primary-hover);
+  --bs-pagination-active-bg: var(--tm-primary);
+  --bs-pagination-active-border-color: var(--tm-primary);
+  --bs-pagination-disabled-bg: #c9d2e6;
+  --bs-pagination-disabled-border-color: #c9d2e6;
+  --bs-pagination-disabled-color: #fff;
+  --bs-pagination-focus-box-shadow: 0 0 0 0.25rem rgba(61, 100, 244, 0.2);
+  border-radius: 0.55rem !important;
+  margin: 0 0.2rem;
+  min-width: 2.2rem;
+  text-align: center;
+  font-weight: 600;
+}
+
+.table {
+  --bs-table-bg: transparent;
+}
+
+.alert { border-radius: 0.85rem; }
+
+.dropdown-menu {
+  --bs-dropdown-border-color: var(--tm-border);
+  --bs-dropdown-border-radius: 0.85rem;
+  --bs-dropdown-link-active-bg: var(--tm-primary);
+  box-shadow: var(--tm-shadow-hover);
+  padding: 0.4rem;
+}
+
+.dropdown-item { border-radius: 0.5rem; }
+
+// Les boutons de liste doivent ressembler à un lien de menu (menu déroulant, pas de JS Bootstrap).
+button.dropdown-item {
+  cursor: pointer;
+}
+
+// Focus clavier bien visible partout.
+:focus-visible {
+  outline: 3px solid rgba(var(--bs-primary-rgb), 0.45);
+  outline-offset: 2px;
+}
+
+// ------------------------------------------------------------------ composants TalentMatch (utilitaires de design)
+
+// Logo : carré bleu arrondi + « Match » en bleu (voir layout/navbar et layout/footer).
+.tm-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--tm-font-display);
+  font-weight: 800;
+  font-size: 1.35rem;
+  color: var(--tm-ink);
+  text-decoration: none;
+}
+
+.tm-logo-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 0.65rem;
+  background: var(--tm-primary);
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.tm-logo-accent { color: var(--tm-primary); }
+
+// Pastille au-dessus des titres de section (« OUR CATEGORY » dans la maquette).
+.tm-eyebrow {
+  display: inline-block;
+  padding: 0.28rem 0.8rem;
+  border-radius: 0.5rem;
+  background: var(--tm-primary-soft);
+  color: var(--tm-primary);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.tm-section { padding: 4.5rem 0; }
+.tm-section-white { background: #fff; }
+.tm-section-soft { background: var(--tm-bg); }
+
+.tm-section-title {
+  font-size: clamp(1.65rem, 3vw, 2.1rem);
+  font-weight: 800;
+  color: var(--tm-ink);
+}
+
+.tm-section-sub {
+  color: var(--tm-muted);
+  max-width: 34rem;
+  margin: 0.5rem auto 0;
+}
+
+.tm-muted { color: var(--tm-muted); }
+
+// Étiquettes (type de contrat, compétences) : fond bleu pâle, texte bleu.
+.tm-chip {
+  display: inline-block;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 500;
+  line-height: 1.5;
+  background: var(--tm-primary-soft);
+  color: var(--tm-primary);
+}
+
+.tm-chip-green { background: #dcf7e6; color: #17703a; }
+.tm-chip-blue { background: var(--tm-primary-soft); color: var(--tm-primary-dark); font-weight: 600; }
+.tm-chip-purple { background: #f0e4fb; color: #7a2fb0; }
+.tm-chip-orange { background: #ffe9d6; color: #b4520c; }
+.tm-chip-gray { background: #eef2fa; color: #526083; }
+
+// Carte « surélevée au survol » (offres, catégories, entreprises).
+.tm-hover-card {
+  transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
+}
+
+.tm-hover-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--tm-shadow-hover);
+  border-color: #c9d6fc;
+}
+
+// Pastille d'icône carrée (catégories, avantages).
+.tm-icon-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.8rem;
+  font-size: 1.35rem;
+  background: var(--tm-primary-soft);
+  color: var(--tm-primary);
+}
+
+// Pastille d'icône ronde pleine (statistiques, étapes).
+.tm-icon-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.2rem;
+  height: 3.2rem;
+  border-radius: 50%;
+  font-size: 1.35rem;
+  background: var(--tm-primary);
+  color: #fff;
+  flex: 0 0 auto;
+}
+
+// Avatar d'entreprise : initiales sur une teinte stable (voir shared/company-hue).
+.tm-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.8rem;
+  color: #fff;
+  font-family: var(--tm-font-display);
+  font-weight: 800;
+  font-size: 1rem;
+  background: hsl(var(--hue, 225) 70% 48%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tm-hover-card,
+  .btn { transition: none; }
+  .tm-hover-card:hover,
+  .btn:hover { transform: none; }
+}
+
+// ---------- Espaces connectés : tuiles de chiffres et tableaux ----------
+.dash-page {
+  .stat-tile {
+    height: 100%;
+    padding: 1rem 1.15rem;
+    border-radius: var(--tm-radius);
+
+    .stat-label {
+      margin: 0 0 0.25rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .stat-value {
+      margin: 0;
+      font-family: var(--tm-font-display);
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    &.tint-blue { background: #dde5ff; color: var(--tm-primary); }
+    &.tint-green { background: #d3f6e8; color: #0e8a63; }
+    &.tint-pink { background: #ffe1e1; color: #e0484f; }
+  }
+
+  table a:not(.btn) {
+    color: var(--tm-ink);
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+      color: var(--tm-primary);
+    }
+  }
+
+  .table > thead th {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--tm-muted);
+  }
+}

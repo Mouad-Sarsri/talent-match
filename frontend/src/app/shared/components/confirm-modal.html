@@ -1,0 +1,35 @@
+@if (open()) {
+  <div class="modal fade show d-block" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="confirm-title">{{ title() }}</h2>
+          <button type="button" class="btn-close" aria-label="Fermer" (click)="cancelled.emit()"></button>
+        </div>
+        <div class="modal-body">
+          @if (message()) {
+            <p class="mb-2">{{ message() }}</p>
+          }
+          <ng-content />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" (click)="cancelled.emit()">Annuler</button>
+          <button
+            type="button"
+            class="btn"
+            [class.btn-danger]="danger()"
+            [class.btn-primary]="!danger()"
+            [disabled]="busy()"
+            (click)="confirmed.emit()"
+          >
+            @if (busy()) {
+              <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>
+            }
+            {{ confirmLabel() }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal-backdrop fade show"></div>
+}

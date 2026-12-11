@@ -1,0 +1,258 @@
+# =========================================================
+# Talent Match Platform — Orchestration Docker Compose
+# PostgreSQL/pgvector + Keycloak (OAuth2/OIDC) + backend + service ML + frontend
+# Lancer avec : docker compose up
+# Nécessite un fichier .env à la racine (voir .env.example)
+# =========================================================
+
+services:
+
+  # -------------------------------------------------------
+  # Base de données PostgreSQL — usage applicatif (métier)
+  # -------------------------------------------------------
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: talent-match-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "${POSTGRES_PORT}:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      - ./docker/init-db:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - talent-match-network
+
+  # -------------------------------------------------------
+  # Base de données dédiée à Keycloak
+  # (séparée de la base métier : Keycloak gère son propre
+  # schéma, on ne veut pas le mélanger avec nos migrations Flyway)
+  # -------------------------------------------------------
+  keycloak-db:
+    image: postgres:16-alpine
+    container_name: talent-match-keycloak-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${KEYCLOAK_DB_NAME}
+      POSTGRES_USER: ${KEYCLOAK_DB_USER}
+      POSTGRES_PASSWORD: ${KEYCLOAK_DB_PASSWORD}
+    volumes:
+      - keycloak_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${KEYCLOAK_DB_USER} -d ${KEYCLOAK_DB_NAME}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - talent-match-network
+
+  # -------------------------------------------------------
+  # Mailpit — serveur SMTP factice pour le développement
+  # (capture les e-mails envoyés par Keycloak : reset password,
+  # vérification d'adresse... sans envoyer de vrais e-mails)
+  # -------------------------------------------------------
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: talent-match-mailpit
+    restart: unless-stopped
+    ports:
+      - "${MAILPIT_SMTP_PORT}:1025"   # port SMTP utilisé par Keycloak
+      - "${MAILPIT_UI_PORT}:8025"     # interface web pour consulter les e-mails reçus
+    networks:
+      - talent-match-network
+
+  # -------------------------------------------------------
+  # Keycloak — serveur d'identité (OAuth2 / OIDC)
+  # -------------------------------------------------------
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.0
+    container_name: talent-match-keycloak
+    restart: unless-stopped
+    command: ["start-dev", "--import-realm"]
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://keycloak-db:5432/${KEYCLOAK_DB_NAME}
+      KC_DB_USERNAME: ${KEYCLOAK_DB_USER}
+      KC_DB_PASSWORD: ${KEYCLOAK_DB_PASSWORD}
+      KEYCLOAK_ADMIN: ${KEYCLOAK_ADMIN_USER}
+      KEYCLOAK_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD}
+      # Keycloak 26 : URL publique complète (celle vue par le navigateur).
+      # Les anciennes options KC_HOSTNAME_PORT / KC_HOSTNAME_STRICT_HTTPS n'existent plus.
+      KC_HOSTNAME: http://localhost:${KEYCLOAK_PORT}
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"
+      KC_HTTP_ENABLED: "true"
+      # Secrets du realm : le fichier d'import contient des ${...} que Keycloak remplace au démarrage.
+      # Valeurs dans .env (jamais dans Git ni dans realm-export.json).
+      KC_ADMIN_SERVICE_SECRET: ${KC_ADMIN_SERVICE_SECRET:?à définir dans .env}
+      TALENT_MATCH_BACKEND_SECRET: ${TALENT_MATCH_BACKEND_SECRET:?à définir dans .env}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      GITHUB_CLIENT_SECRET: ${GITHUB_CLIENT_SECRET:-}
+      MICROSOFT_CLIENT_SECRET: ${MICROSOFT_CLIENT_SECRET:-}
+    ports:
+      - "${KEYCLOAK_PORT}:8080"
+    volumes:
+      # Realm pré-configuré (clients, rôles CANDIDATE/RECRUITER) importé
+      # automatiquement au démarrage grâce à --import-realm
+      - ./docker/keycloak/realm-export.json:/opt/keycloak/data/import/realm-export.json
+      # Thème des pages de connexion / inscription (loginTheme du realm = talent-match)
+      - ./docker/keycloak/themes/talent-match:/opt/keycloak/themes/talent-match:ro
+    depends_on:
+      keycloak-db:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
+    healthcheck:
+      test: ["CMD-SHELL", "exec 3<>/dev/tcp/localhost/8080 || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 30s
+    networks:
+      - talent-match-network
+
+  # -------------------------------------------------------
+  # Backend — Spring Boot (API métier, Resource Server OAuth2)
+  # -------------------------------------------------------
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: talent-match-backend
+    restart: unless-stopped
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE}
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/${POSTGRES_DB}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
+      # Émetteur attendu dans le claim "iss" des tokens : l'URL PUBLIQUE de Keycloak
+      # (les tokens sont émis pour le navigateur, donc avec localhost:${KEYCLOAK_PORT})
+      KEYCLOAK_ISSUER_URI: ${KEYCLOAK_PUBLIC_URL}/realms/${KEYCLOAK_REALM}
+      # Clés publiques récupérées via l'URL INTERNE du réseau Docker
+      # (côté Spring : spring.security.oauth2.resourceserver.jwt.jwk-set-uri)
+      KEYCLOAK_JWK_SET_URI: http://keycloak:8080/realms/${KEYCLOAK_REALM}/protocol/openid-connect/certs
+      CORS_ALLOWED_ORIGIN: ${CORS_ALLOWED_ORIGIN}
+      MAX_UPLOAD_SIZE_MB: ${MAX_UPLOAD_SIZE_MB}
+      UPLOAD_STORAGE_PATH: ${UPLOAD_STORAGE_PATH}
+      # Service ML (ml.base-url)
+      ML_BASE_URL: http://ml-service:8000
+      # API d'administration de Keycloak (keycloak.*). Secrets uniquement dans .env, jamais dans Git.
+      KEYCLOAK_INTERNAL_URL: http://keycloak:8080
+      KEYCLOAK_REALM: ${KEYCLOAK_REALM}
+      # Compte de service qui appelle l'API d'administration de Keycloak (view-users, manage-users, view-realm) :
+      # le client « talent-match-admin » du realm fourni. Même secret que celui importé dans Keycloak.
+      KEYCLOAK_BACKEND_CLIENT_ID: ${KEYCLOAK_BACKEND_CLIENT_ID:-talent-match-admin}
+      KEYCLOAK_BACKEND_CLIENT_SECRET: ${KC_ADMIN_SERVICE_SECRET:?à définir dans .env}
+      # Audience attendue dans les jetons (security.api-audience) : ajoutée par le client frontend
+      SECURITY_API_AUDIENCE: ${SECURITY_API_AUDIENCE:-talent-match-backend}
+    ports:
+      - "${BACKEND_PORT}:8080"
+    volumes:
+      - backend_uploads:${UPLOAD_STORAGE_PATH}
+    depends_on:
+      db:
+        condition: service_healthy
+      keycloak:
+        condition: service_healthy
+      ml-service:
+        condition: service_started   # le backend tolère un ML absent (jobs de rattrapage)
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/actuator/health | grep -q '\"status\":\"UP\"' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    networks:
+      - talent-match-network
+
+  # -------------------------------------------------------
+  # Service ML — parsing de CV, embeddings, score (FastAPI)
+  # Le port est publié (ML_PORT, 8000 par défaut) pour tester le service directement avec curl.
+  # Le build télécharge le modèle d'embeddings : il faut un accès à Hugging Face.
+  # -------------------------------------------------------
+  ml-service:
+    build:
+      context: ./ml-service
+      dockerfile: Dockerfile
+    container_name: talent-match-ml
+    restart: unless-stopped
+    ports:
+      - "${ML_PORT:-8000}:8000"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8000/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    networks:
+      - talent-match-network
+
+  # -------------------------------------------------------
+  # Frontend — Angular (servi via Nginx après build)
+  # -------------------------------------------------------
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        API_BASE_URL: ${API_BASE_URL}
+        # URL publique (accessible depuis le navigateur) de Keycloak,
+        # différente de KEYCLOAK_ISSUER_URI utilisée côté backend
+        KEYCLOAK_URL: ${KEYCLOAK_PUBLIC_URL}
+        KEYCLOAK_REALM: ${KEYCLOAK_REALM}
+        KEYCLOAK_CLIENT_ID: ${KEYCLOAK_FRONTEND_CLIENT_ID}
+    container_name: talent-match-frontend
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_PORT}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - talent-match-network
+
+  # -------------------------------------------------------
+  # Données de démonstration (profil « demo », non lancé par défaut)
+  #   docker compose --profile demo run --rm demo-seed
+  # Crée les comptes de démo dans Keycloak + entreprises/offres dans la base.
+  # Idempotent : on peut le relancer. Nécessite que la stack tourne (backend « healthy »).
+  # -------------------------------------------------------
+  demo-seed:
+    image: python:3.12-slim
+    profiles: ["demo"]
+    restart: "no"
+    working_dir: /demo
+    volumes:
+      - ./docker/demo:/demo:ro
+    environment:
+      KEYCLOAK_URL: http://keycloak:8080
+      KEYCLOAK_REALM: ${KEYCLOAK_REALM:-talent-match}
+      KEYCLOAK_BACKEND_CLIENT_ID: ${KEYCLOAK_BACKEND_CLIENT_ID:-talent-match-admin}
+      KEYCLOAK_BACKEND_CLIENT_SECRET: ${KC_ADMIN_SERVICE_SECRET:?à définir dans .env}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-}   # vérifié par le script (n'empêche pas le démarrage normal de la stack)
+      DB_HOST: db
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    command: ["sh", "-c", "pip install --no-cache-dir -q 'psycopg[binary]==3.2.*' && python -I /demo/seed_demo.py"]
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - talent-match-network
+
+networks:
+  talent-match-network:
+    driver: bridge
+
+volumes:
+  db_data:
+  keycloak_db_data:
+  backend_uploads:

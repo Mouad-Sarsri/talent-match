@@ -1,0 +1,83 @@
+<div class="dash-page">
+  <a routerLink="/recruteur/tableau-de-bord" class="btn btn-link px-0 mb-2"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Tableau de bord</a>
+  <app-page-header [title]="offer()?.title ?? 'Candidatures'" subtitle="Classées par score de compatibilité, du plus élevé au plus faible.">
+    <button type="button" class="btn btn-outline-primary" [disabled]="rescoring()" (click)="rescore()" title="Recalcule les scores en attente ou périmés">
+      @if (rescoring()) {
+        <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>
+      } @else {
+        <i class="bi bi-arrow-repeat me-1" aria-hidden="true"></i>
+      }
+      Recalculer les scores
+    </button>
+  </app-page-header>
+
+  @if (loading()) {
+    <app-loading />
+  } @else if (error(); as err) {
+    <div class="alert alert-danger" role="alert">{{ err.detail }}</div>
+  } @else if (result(); as page) {
+    @if (page.items.length === 0) {
+      <app-empty-state icon="people" title="Aucune candidature pour le moment" message="Elles apparaîtront ici, classées par pertinence." />
+    } @else {
+      <p class="text-secondary">{{ page.totalElements }} candidature(s)</p>
+      @for (a of page.items; track a.id) {
+        <article class="card mb-3">
+          <div class="card-body">
+            <div class="row g-3 align-items-center">
+              <div class="col-md-5">
+                <h2 class="h5 mb-0">{{ a.candidateName || 'Candidat sans nom' }}</h2>
+                <small class="text-secondary d-block">{{ a.candidateEmail }}</small>
+                <small class="text-secondary">
+                  @if (a.yearsExperience !== null) { {{ a.yearsExperience }} an(s) d'expérience · }
+                  reçue le {{ a.appliedAt | date: 'dd/MM/yyyy' }}
+                </small>
+              </div>
+              <div class="col-6 col-md-2 text-md-center"><app-score-badge [score]="a.matchingScore" /></div>
+              <div class="col-6 col-md-2 text-md-center"><app-status-badge [status]="a.status" /></div>
+              <div class="col-md-3">
+                @if (nextStatuses(a.status).length) {
+                  <label [for]="'status-' + a.id" class="visually-hidden">Changer le statut de {{ a.candidateName }}</label>
+                  <select
+                    [id]="'status-' + a.id"
+                    class="form-select form-select-sm"
+                    [disabled]="busyId() === a.id"
+                    (change)="changeStatus(a, $any($event.target).value); $any($event.target).value = ''"
+                  >
+                    <option value="">Passer à…</option>
+                    @for (next of nextStatuses(a.status); track next) {
+                      <option [value]="next">{{ next | label: 'application' }}</option>
+                    }
+                  </select>
+                } @else {
+                  <span class="small text-secondary">Statut définitif</span>
+                }
+              </div>
+            </div>
+
+            @if (a.skills.length) {
+              <p class="mt-3 mb-0">
+                @for (s of a.skills.slice(0, 10); track s) {
+                  <span class="badge text-bg-light border me-1">{{ s }}</span>
+                }
+                @if (a.skills.length > 10) {
+                  <span class="small text-secondary">+{{ a.skills.length - 10 }}</span>
+                }
+              </p>
+            }
+
+            @if (a.scoreDetails) {
+              <button type="button" class="btn btn-link px-0 mt-1" [attr.aria-expanded]="expanded() === a.id" (click)="toggle(a.id)">
+                {{ expanded() === a.id ? 'Masquer le détail' : 'Voir le détail du score' }}
+              </button>
+              @if (expanded() === a.id) {
+                <hr />
+                <app-score-details [details]="a.scoreDetails" />
+              }
+            }
+          </div>
+        </article>
+      }
+      <app-pagination [page]="page.page" [totalPages]="page.totalPages" (pageChange)="goToPage($event)" />
+    }
+  }
+</div>

@@ -1,0 +1,48 @@
+<div class="dash-page" style="max-width: 720px">
+  <app-page-header title="Devenir recruteur" subtitle="Les comptes recruteurs sont validés par un administrateur." />
+
+  @if (loading()) {
+    <app-loading />
+  } @else {
+    @if (request(); as r) {
+      <div class="alert" [class.alert-info]="r.status === 'PENDING'" [class.alert-success]="r.status === 'APPROVED'" [class.alert-danger]="r.status === 'REJECTED'" role="status">
+        <p class="mb-1"><strong>Demande {{ r.status | label: 'request' | lowercase }}</strong> · {{ r.companyName }} ({{ r.jobTitle }}), envoyée le {{ r.createdAt | date: 'dd/MM/yyyy' }}.</p>
+        @if (r.status === 'PENDING') {
+          <p class="mb-0">Vous serez prévenu dès qu'elle aura été examinée.</p>
+        }
+        @if (r.status === 'APPROVED') {
+          <p class="mb-0">Déconnectez-vous puis reconnectez-vous pour accéder à votre espace recruteur.</p>
+        }
+        @if (r.status === 'REJECTED') {
+          <p class="mb-0">{{ r.reviewNote || 'Aucun motif indiqué.' }} Vous pouvez faire une nouvelle demande ci-dessous.</p>
+        }
+      </div>
+    }
+
+    @if (showForm()) {
+      <form class="card card-body" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <div class="mb-3">
+          <label for="br-company" class="form-label">Entreprise</label>
+          <input id="br-company" class="form-control" formControlName="companyName" [class.is-invalid]="form.controls.companyName.invalid && form.controls.companyName.touched" />
+          <div class="invalid-feedback">Indiquez le nom de l'entreprise (120 caractères maximum).</div>
+        </div>
+        <div class="mb-3">
+          <label for="br-job" class="form-label">Votre fonction</label>
+          <input id="br-job" class="form-control" formControlName="jobTitle" [class.is-invalid]="form.controls.jobTitle.invalid && form.controls.jobTitle.touched" />
+          <div class="invalid-feedback">Indiquez votre fonction.</div>
+        </div>
+        <div class="mb-3">
+          <label for="br-site" class="form-label">Site web (facultatif)</label>
+          <input id="br-site" type="url" class="form-control" formControlName="companyWebsite" placeholder="https://" [class.is-invalid]="form.controls.companyWebsite.invalid" />
+          <div class="invalid-feedback">L'adresse doit commencer par http:// ou https://.</div>
+        </div>
+        <button type="submit" class="btn btn-primary align-self-start" [disabled]="submitting()">
+          @if (submitting()) {
+            <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>
+          }
+          Envoyer ma demande
+        </button>
+      </form>
+    }
+  }
+</div>

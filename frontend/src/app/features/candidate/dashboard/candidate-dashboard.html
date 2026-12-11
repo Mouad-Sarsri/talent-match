@@ -1,0 +1,88 @@
+<div class="dash-page">
+  <app-page-header [title]="'Bonjour ' + (currentUser.user()?.firstName || '')" subtitle="Votre espace candidat." />
+
+  @if (loading()) {
+    <app-loading />
+  } @else {
+    <!-- Prochaine action à faire -->
+    @if (!cv()) {
+      <div class="alert alert-primary d-flex flex-wrap justify-content-between align-items-center gap-2" role="status">
+        <span><i class="bi bi-cloud-upload me-1" aria-hidden="true"></i>Déposez votre CV pour postuler et recevoir des recommandations.</span>
+        <a routerLink="/candidat/cv" class="btn btn-primary btn-sm">Déposer mon CV</a>
+      </div>
+    } @else if (cv()?.status === 'DONE' && !cv()?.confirmed) {
+      <div class="alert alert-warning d-flex flex-wrap justify-content-between align-items-center gap-2" role="status">
+        <span><i class="bi bi-exclamation-triangle me-1" aria-hidden="true"></i>Vérifiez les informations extraites de votre CV puis validez-le pour pouvoir postuler.</span>
+        <a routerLink="/candidat/cv" class="btn btn-warning btn-sm">Vérifier mon CV</a>
+      </div>
+    } @else if (cv()?.status === 'PENDING') {
+      <div class="alert alert-info" role="status">Votre CV est en cours d'analyse.</div>
+    } @else if (cv()?.status === 'FAILED') {
+      <div class="alert alert-danger d-flex flex-wrap justify-content-between align-items-center gap-2" role="alert">
+        <span>L'analyse de votre CV a échoué.</span>
+        <a routerLink="/candidat/cv" class="btn btn-danger btn-sm">Déposer un autre fichier</a>
+      </div>
+    }
+
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-lg-3">
+        <div class="stat-tile tint-blue"><p class="stat-label">Candidatures</p><p class="stat-value">{{ stats()?.totalApplications ?? 0 }}</p></div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="stat-tile tint-green"><p class="stat-label">En cours</p><p class="stat-value">{{ stats()?.activeApplications ?? 0 }}</p></div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="stat-tile tint-pink"><p class="stat-label">Score moyen</p><p class="stat-value">{{ stats()?.averageScore === null || stats()?.averageScore === undefined ? '—' : (stats()?.averageScore | number: '1.0-0') }}</p></div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="card h-100"><div class="card-body">
+          <p class="text-secondary small mb-1">CV</p>
+          <p class="mb-0">
+            @if (cv()?.confirmed) {
+              <span class="badge text-bg-success"><i class="bi bi-patch-check me-1" aria-hidden="true"></i>Validé</span>
+            } @else if (cv()) {
+              <span class="badge text-bg-warning">À valider</span>
+            } @else {
+              <span class="badge text-bg-secondary">Absent</span>
+            }
+          </p>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <section class="col-lg-5" aria-labelledby="by-status">
+        <div class="card h-100"><div class="card-body">
+          <h2 id="by-status" class="h5">Mes candidatures par statut</h2>
+          <ul class="list-group list-group-flush">
+            @for (s of statuses; track s) {
+              <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                <app-status-badge [status]="s" />
+                <span class="fw-semibold">{{ count(s) }}</span>
+              </li>
+            }
+          </ul>
+          <a routerLink="/candidat/candidatures" class="btn btn-outline-primary btn-sm mt-3">Voir le détail</a>
+        </div></div>
+      </section>
+
+      <section class="col-lg-7" aria-labelledby="reco">
+        <div class="card h-100"><div class="card-body">
+          <h2 id="reco" class="h5">Offres recommandées</h2>
+          @for (r of recommended(); track r.offerId) {
+            <a [routerLink]="['/offres', r.offerId]" class="d-flex justify-content-between align-items-center gap-2 text-decoration-none text-body py-2 border-bottom">
+              <span>
+                <span class="fw-semibold d-block">{{ r.title }}</span>
+                <small class="text-secondary">{{ r.companyName }}</small>
+              </span>
+              <app-score-badge [score]="r.score" />
+            </a>
+          } @empty {
+            <p class="text-secondary mb-0">Les recommandations apparaissent une fois votre CV déposé.</p>
+          }
+          <a routerLink="/candidat/recommandations" class="btn btn-outline-primary btn-sm mt-3">Toutes les recommandations</a>
+        </div></div>
+      </section>
+    </div>
+  }
+</div>

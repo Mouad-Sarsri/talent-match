@@ -1,0 +1,2760 @@
+{
+ "Java": {
+  "category": "language",
+  "aliases": [
+   "oracle java",
+   "sun microsystems java"
+  ]
+ },
+ "Python": {
+  "category": "language",
+  "aliases": []
+ },
+ "JavaScript": {
+  "category": "language",
+  "aliases": [
+   "js",
+   "ecmascript",
+   "ext js"
+  ]
+ },
+ "TypeScript": {
+  "category": "language",
+  "aliases": [
+   "ts"
+  ]
+ },
+ "C++": {
+  "category": "language",
+  "aliases": [
+   "cpp"
+  ]
+ },
+ "C#": {
+  "category": "language",
+  "aliases": [
+   "csharp",
+   "c sharp"
+  ]
+ },
+ "PHP": {
+  "category": "language",
+  "aliases": [
+   "hypertext preprocessor php"
+  ]
+ },
+ "Kotlin": {
+  "category": "language",
+  "aliases": []
+ },
+ "Swift": {
+  "category": "language",
+  "aliases": []
+ },
+ "Golang": {
+  "category": "language",
+  "aliases": [
+   "go lang"
+  ]
+ },
+ "Rust": {
+  "category": "language",
+  "aliases": []
+ },
+ "Ruby": {
+  "category": "language",
+  "aliases": []
+ },
+ "Scala": {
+  "category": "language",
+  "aliases": []
+ },
+ "SQL": {
+  "category": "language",
+  "aliases": [
+   "structured query language sql",
+   "structure query language sql"
+  ]
+ },
+ "PL/SQL": {
+  "category": "language",
+  "aliases": [
+   "plsql",
+   "oracle pl/sql"
+  ]
+ },
+ "Bash": {
+  "category": "language",
+  "aliases": [
+   "shell scripting"
+  ]
+ },
+ "HTML": {
+  "category": "language",
+  "aliases": [
+   "html5",
+   "hypertext markup language html"
+  ]
+ },
+ "CSS": {
+  "category": "language",
+  "aliases": [
+   "css3",
+   "cascading style sheets css"
+  ]
+ },
+ "Dart": {
+  "category": "language",
+  "aliases": []
+ },
+ "Spring Boot": {
+  "category": "backend",
+  "aliases": [
+   "springboot",
+   "spring-boot"
+  ]
+ },
+ "Spring Framework": {
+  "category": "backend",
+  "aliases": [
+   "spring mvc"
+  ]
+ },
+ "Spring Security": {
+  "category": "backend",
+  "aliases": []
+ },
+ "Spring Data": {
+  "category": "backend",
+  "aliases": [
+   "spring data jpa"
+  ]
+ },
+ "Hibernate": {
+  "category": "backend",
+  "aliases": [
+   "jpa"
+  ]
+ },
+ "Maven": {
+  "category": "backend",
+  "aliases": [
+   "apache maven"
+  ]
+ },
+ "Gradle": {
+  "category": "backend",
+  "aliases": []
+ },
+ "Node.js": {
+  "category": "backend",
+  "aliases": [
+   "nodejs",
+   "node js"
+  ]
+ },
+ "Express.js": {
+  "category": "backend",
+  "aliases": [
+   "expressjs"
+  ]
+ },
+ "NestJS": {
+  "category": "backend",
+  "aliases": [
+   "nest.js"
+  ]
+ },
+ "Django": {
+  "category": "backend",
+  "aliases": []
+ },
+ "Flask": {
+  "category": "backend",
+  "aliases": []
+ },
+ "FastAPI": {
+  "category": "backend",
+  "aliases": []
+ },
+ "Laravel": {
+  "category": "backend",
+  "aliases": []
+ },
+ "Symfony": {
+  "category": "backend",
+  "aliases": []
+ },
+ ".NET": {
+  "category": "backend",
+  "aliases": [
+   "dotnet",
+   "asp.net",
+   "microsoft asp.net",
+   "microsoft visual c# .net"
+  ]
+ },
+ "REST API": {
+  "category": "backend",
+  "aliases": [
+   "restful",
+   "api rest",
+   "apis rest",
+   "rest apis"
+  ]
+ },
+ "GraphQL": {
+  "category": "backend",
+  "aliases": []
+ },
+ "Microservices": {
+  "category": "backend",
+  "aliases": [
+   "microservice",
+   "microservices architecture"
+  ]
+ },
+ "Kafka": {
+  "category": "backend",
+  "aliases": [
+   "apache kafka"
+  ]
+ },
+ "RabbitMQ": {
+  "category": "backend",
+  "aliases": []
+ },
+ "Angular": {
+  "category": "frontend",
+  "aliases": [
+   "angular.js",
+   "angularjs",
+   "google angular"
+  ]
+ },
+ "React": {
+  "category": "frontend",
+  "aliases": [
+   "react.js",
+   "reactjs"
+  ]
+ },
+ "Vue.js": {
+  "category": "frontend",
+  "aliases": [
+   "vuejs"
+  ]
+ },
+ "Next.js": {
+  "category": "frontend",
+  "aliases": [
+   "nextjs"
+  ]
+ },
+ "RxJS": {
+  "category": "frontend",
+  "aliases": []
+ },
+ "NgRx": {
+  "category": "frontend",
+  "aliases": []
+ },
+ "Tailwind CSS": {
+  "category": "frontend",
+  "aliases": [
+   "tailwind"
+  ]
+ },
+ "Bootstrap": {
+  "category": "frontend",
+  "aliases": []
+ },
+ "Sass": {
+  "category": "frontend",
+  "aliases": [
+   "scss"
+  ]
+ },
+ "jQuery": {
+  "category": "frontend",
+  "aliases": []
+ },
+ "Flutter": {
+  "category": "frontend",
+  "aliases": []
+ },
+ "React Native": {
+  "category": "frontend",
+  "aliases": []
+ },
+ "PostgreSQL": {
+  "category": "database",
+  "aliases": [
+   "postgres",
+   "postgre"
+  ]
+ },
+ "MySQL": {
+  "category": "database",
+  "aliases": []
+ },
+ "MariaDB": {
+  "category": "database",
+  "aliases": []
+ },
+ "Oracle": {
+  "category": "database",
+  "aliases": [
+   "oracle db"
+  ]
+ },
+ "SQL Server": {
+  "category": "database",
+  "aliases": [
+   "mssql"
+  ]
+ },
+ "MongoDB": {
+  "category": "database",
+  "aliases": [
+   "mongo"
+  ]
+ },
+ "Redis": {
+  "category": "database",
+  "aliases": []
+ },
+ "Elasticsearch": {
+  "category": "database",
+  "aliases": []
+ },
+ "pgvector": {
+  "category": "database",
+  "aliases": []
+ },
+ "SQLite": {
+  "category": "database",
+  "aliases": []
+ },
+ "Flyway": {
+  "category": "database",
+  "aliases": []
+ },
+ "Liquibase": {
+  "category": "database",
+  "aliases": []
+ },
+ "Docker": {
+  "category": "devops",
+  "aliases": []
+ },
+ "Docker Compose": {
+  "category": "devops",
+  "aliases": [
+   "docker-compose"
+  ]
+ },
+ "Kubernetes": {
+  "category": "devops",
+  "aliases": [
+   "k8s"
+  ]
+ },
+ "Jenkins": {
+  "category": "devops",
+  "aliases": []
+ },
+ "GitHub Actions": {
+  "category": "devops",
+  "aliases": []
+ },
+ "GitLab CI": {
+  "category": "devops",
+  "aliases": [
+   "gitlab-ci"
+  ]
+ },
+ "CI/CD": {
+  "category": "devops",
+  "aliases": [
+   "ci cd",
+   "cicd"
+  ]
+ },
+ "Terraform": {
+  "category": "devops",
+  "aliases": [
+   "ibm terraform"
+  ]
+ },
+ "Ansible": {
+  "category": "devops",
+  "aliases": []
+ },
+ "Nginx": {
+  "category": "devops",
+  "aliases": []
+ },
+ "Linux": {
+  "category": "devops",
+  "aliases": [
+   "red hat enterprise linux",
+   "kali linux"
+  ]
+ },
+ "AWS": {
+  "category": "devops",
+  "aliases": [
+   "amazon web services"
+  ]
+ },
+ "Azure": {
+  "category": "devops",
+  "aliases": [
+   "microsoft azure"
+  ]
+ },
+ "GCP": {
+  "category": "devops",
+  "aliases": [
+   "google cloud"
+  ]
+ },
+ "Git": {
+  "category": "devops",
+  "aliases": []
+ },
+ "Prometheus": {
+  "category": "devops",
+  "aliases": []
+ },
+ "Grafana": {
+  "category": "devops",
+  "aliases": []
+ },
+ "Keycloak": {
+  "category": "security",
+  "aliases": []
+ },
+ "OAuth2": {
+  "category": "security",
+  "aliases": [
+   "oauth 2",
+   "oauth 2.0",
+   "oauth"
+  ]
+ },
+ "OpenID Connect": {
+  "category": "security",
+  "aliases": [
+   "oidc"
+  ]
+ },
+ "JWT": {
+  "category": "security",
+  "aliases": [
+   "json web token"
+  ]
+ },
+ "SonarQube": {
+  "category": "security",
+  "aliases": []
+ },
+ "Machine Learning": {
+  "category": "data_ml",
+  "aliases": [
+   "apprentissage automatique",
+   "ml"
+  ]
+ },
+ "Deep Learning": {
+  "category": "data_ml",
+  "aliases": [
+   "apprentissage profond"
+  ]
+ },
+ "NLP": {
+  "category": "data_ml",
+  "aliases": [
+   "traitement du langage naturel",
+   "natural language processing"
+  ]
+ },
+ "spaCy": {
+  "category": "data_ml",
+  "aliases": []
+ },
+ "scikit-learn": {
+  "category": "data_ml",
+  "aliases": [
+   "sklearn"
+  ]
+ },
+ "TensorFlow": {
+  "category": "data_ml",
+  "aliases": []
+ },
+ "PyTorch": {
+  "category": "data_ml",
+  "aliases": []
+ },
+ "Keras": {
+  "category": "data_ml",
+  "aliases": []
+ },
+ "Hugging Face": {
+  "category": "data_ml",
+  "aliases": [
+   "huggingface"
+  ]
+ },
+ "Sentence Transformers": {
+  "category": "data_ml",
+  "aliases": [
+   "sentence-transformers",
+   "sbert"
+  ]
+ },
+ "Pandas": {
+  "category": "data_ml",
+  "aliases": []
+ },
+ "NumPy": {
+  "category": "data_ml",
+  "aliases": []
+ },
+ "Power BI": {
+  "category": "data_ml",
+  "aliases": [
+   "powerbi"
+  ]
+ },
+ "Tableau Software": {
+  "category": "data_ml",
+  "aliases": [
+   "tableau desktop"
+  ]
+ },
+ "Apache Spark": {
+  "category": "data_ml",
+  "aliases": [
+   "pyspark"
+  ]
+ },
+ "Data Analysis": {
+  "category": "data_ml",
+  "aliases": [
+   "analyse de données"
+  ]
+ },
+ "LLM": {
+  "category": "data_ml",
+  "aliases": [
+   "large language model",
+   "llms"
+  ]
+ },
+ "JUnit": {
+  "category": "testing",
+  "aliases": []
+ },
+ "Mockito": {
+  "category": "testing",
+  "aliases": []
+ },
+ "Testcontainers": {
+  "category": "testing",
+  "aliases": []
+ },
+ "Jest": {
+  "category": "testing",
+  "aliases": []
+ },
+ "Cypress": {
+  "category": "testing",
+  "aliases": []
+ },
+ "Selenium": {
+  "category": "testing",
+  "aliases": []
+ },
+ "Postman": {
+  "category": "testing",
+  "aliases": []
+ },
+ "Pytest": {
+  "category": "testing",
+  "aliases": []
+ },
+ "Karma": {
+  "category": "testing",
+  "aliases": []
+ },
+ "Scrum": {
+  "category": "methodology",
+  "aliases": []
+ },
+ "Agile": {
+  "category": "methodology",
+  "aliases": [
+   "méthodes agiles",
+   "methodes agiles"
+  ]
+ },
+ "Kanban": {
+  "category": "methodology",
+  "aliases": []
+ },
+ "TDD": {
+  "category": "methodology",
+  "aliases": [
+   "test driven development"
+  ]
+ },
+ "DDD": {
+  "category": "methodology",
+  "aliases": [
+   "domain driven design"
+  ]
+ },
+ "UML": {
+  "category": "methodology",
+  "aliases": [
+   "unified modeling language uml"
+  ]
+ },
+ "Jira": {
+  "category": "methodology",
+  "aliases": [
+   "atlassian jira"
+  ]
+ },
+ "IntelliJ": {
+  "category": "tools",
+  "aliases": [
+   "intellij idea"
+  ]
+ },
+ "VS Code": {
+  "category": "tools",
+  "aliases": [
+   "vscode",
+   "visual studio code"
+  ]
+ },
+ "Swagger": {
+  "category": "tools",
+  "aliases": [
+   "openapi"
+  ]
+ },
+ "Figma": {
+  "category": "tools",
+  "aliases": []
+ },
+ "Microsoft Excel": {
+  "category": "outils_transversaux",
+  "aliases": [
+   "excel"
+  ]
+ },
+ "Microsoft Word": {
+  "category": "outils_transversaux",
+  "aliases": []
+ },
+ "Microsoft Outlook": {
+  "category": "outils_transversaux",
+  "aliases": [
+   "outlook"
+  ]
+ },
+ "Microsoft PowerPoint": {
+  "category": "outils_transversaux",
+  "aliases": [
+   "powerpoint"
+  ]
+ },
+ "Microsoft Access": {
+  "category": "outils_transversaux",
+  "aliases": []
+ },
+ "Microsoft Windows": {
+  "category": "outils_transversaux",
+  "aliases": []
+ },
+ "Microsoft Project": {
+  "category": "outils_transversaux",
+  "aliases": []
+ },
+ "Autodesk AutoCAD": {
+  "category": "outils_transversaux",
+  "aliases": [
+   "autocad"
+  ]
+ },
+ "Microsoft SharePoint": {
+  "category": "outils_transversaux",
+  "aliases": [
+   "sharepoint"
+  ]
+ },
+ "Adobe Acrobat": {
+  "category": "outils_transversaux",
+  "aliases": [
+   "acrobat"
+  ]
+ },
+ "Microsoft Visio": {
+  "category": "outils_transversaux",
+  "aliases": [
+   "visio"
+  ]
+ },
+ "Adobe Photoshop": {
+  "category": "outils_transversaux",
+  "aliases": [
+   "photoshop"
+  ]
+ },
+ "SAS": {
+  "category": "outils_transversaux",
+  "aliases": []
+ },
+ "Microsoft Dynamics": {
+  "category": "outils_transversaux",
+  "aliases": [
+   "dynamics"
+  ]
+ },
+ "The MathWorks MATLAB": {
+  "category": "outils_transversaux",
+  "aliases": [
+   "matlab"
+  ]
+ },
+ "Google Docs": {
+  "category": "outils_transversaux",
+  "aliases": []
+ },
+ "IBM Notes": {
+  "category": "outils_transversaux",
+  "aliases": [
+   "notes",
+   "ibm lotus notes"
+  ]
+ },
+ "Adobe Illustrator": {
+  "category": "outils_transversaux",
+  "aliases": [
+   "illustrator"
+  ]
+ },
+ "Microsoft Visual Basic": {
+  "category": "outils_transversaux",
+  "aliases": [
+   "visual basic"
+  ]
+ },
+ "FileMaker Pro": {
+  "category": "outils_transversaux",
+  "aliases": []
+ },
+ "Microsoft Publisher": {
+  "category": "outils_transversaux",
+  "aliases": [
+   "publisher"
+  ]
+ },
+ "Microsoft SQL Server": {
+  "category": "outils_transversaux",
+  "aliases": []
+ },
+ "IBM SPSS Statistics": {
+  "category": "outils_transversaux",
+  "aliases": [
+   "spss statistics"
+  ]
+ },
+ "UNIX": {
+  "category": "outils_transversaux",
+  "aliases": []
+ },
+ "Adobe InDesign": {
+  "category": "outils_transversaux",
+  "aliases": [
+   "indesign"
+  ]
+ },
+ "Extensible markup language XML": {
+  "category": "outils_transversaux",
+  "aliases": []
+ },
+ "Oracle Database": {
+  "category": "outils_transversaux",
+  "aliases": [
+   "database",
+   "teradata database"
+  ]
+ },
+ "Intuit QuickBooks": {
+  "category": "outils_transversaux",
+  "aliases": []
+ },
+ "Oracle PeopleSoft": {
+  "category": "outils_transversaux",
+  "aliases": [
+   "peoplesoft"
+  ]
+ },
+ "Minitab": {
+  "category": "outils_transversaux",
+  "aliases": []
+ },
+ "Oracle JD Edwards EnterpriseOne": {
+  "category": "outils_transversaux",
+  "aliases": [
+   "jd edwards enterpriseone"
+  ]
+ },
+ "Perl": {
+  "category": "outils_transversaux",
+  "aliases": []
+ },
+ "Corel WordPerfect Office Suite": {
+  "category": "outils_transversaux",
+  "aliases": []
+ },
+ "National Instruments LabVIEW": {
+  "category": "outils_transversaux",
+  "aliases": []
+ },
+ "Dassault Systemes CATIA": {
+  "category": "outils_transversaux",
+  "aliases": []
+ },
+ "Microsoft Exchange": {
+  "category": "outils_transversaux",
+  "aliases": [
+   "exchange"
+  ]
+ },
+ "Adobe Dreamweaver": {
+  "category": "outils_transversaux",
+  "aliases": [
+   "dreamweaver"
+  ]
+ },
+ "Dassault Systemes SolidWorks": {
+  "category": "outils_transversaux",
+  "aliases": []
+ },
+ "Apple macOS": {
+  "category": "outils_transversaux",
+  "aliases": [
+   "macos"
+  ]
+ },
+ "LexisNexis": {
+  "category": "outils_transversaux",
+  "aliases": []
+ },
+ "StataCorp Stata": {
+  "category": "outils_transversaux",
+  "aliases": []
+ },
+ "IBM Cognos Impromptu": {
+  "category": "informatique",
+  "aliases": [
+   "cognos impromptu"
+  ]
+ },
+ "Oracle Hyperion": {
+  "category": "informatique",
+  "aliases": [
+   "hyperion"
+  ]
+ },
+ "SAP Business Objects": {
+  "category": "informatique",
+  "aliases": [
+   "business objects"
+  ]
+ },
+ "Microsoft Dynamics GP": {
+  "category": "management",
+  "aliases": [
+   "dynamics gp"
+  ]
+ },
+ "Qlik Tech QlikView": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "NetSuite ERP": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Bentley MicroStation": {
+  "category": "outils_transversaux",
+  "aliases": []
+ },
+ "Learning management system LMS": {
+  "category": "education",
+  "aliases": []
+ },
+ "MicroStrategy": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Microsoft Visual Studio": {
+  "category": "informatique",
+  "aliases": [
+   "visual studio"
+  ]
+ },
+ "Apple Final Cut Pro": {
+  "category": "outils_transversaux",
+  "aliases": [
+   "final cut pro"
+  ]
+ },
+ "Oracle E-Business Suite Financials": {
+  "category": "informatique",
+  "aliases": [
+   "e-business suite financials"
+  ]
+ },
+ "Blackbaud The Raiser's Edge": {
+  "category": "management",
+  "aliases": []
+ },
+ "SmugMug Flickr": {
+  "category": "outils_transversaux",
+  "aliases": []
+ },
+ "SAP Crystal Reports": {
+  "category": "informatique",
+  "aliases": [
+   "crystal reports"
+  ]
+ },
+ "Shell script": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "PTC Creo Parametric": {
+  "category": "outils_transversaux",
+  "aliases": []
+ },
+ "Sage 50 Accounting": {
+  "category": "outils_transversaux",
+  "aliases": []
+ },
+ "Apache Hadoop": {
+  "category": "outils_transversaux",
+  "aliases": []
+ },
+ "Oracle PeopleSoft Financials": {
+  "category": "management",
+  "aliases": [
+   "peoplesoft financials"
+  ]
+ },
+ "Adobe After Effects": {
+  "category": "outils_transversaux",
+  "aliases": [
+   "after effects"
+  ]
+ },
+ "Google Analytics": {
+  "category": "outils_transversaux",
+  "aliases": []
+ },
+ "Splunk Enterprise": {
+  "category": "outils_transversaux",
+  "aliases": []
+ },
+ "Autodesk Revit": {
+  "category": "outils_transversaux",
+  "aliases": [
+   "revit"
+  ]
+ },
+ "ESRI ArcView": {
+  "category": "outils_transversaux",
+  "aliases": []
+ },
+ "Blackboard Learn": {
+  "category": "education",
+  "aliases": []
+ },
+ "IBM Domino": {
+  "category": "outils_transversaux",
+  "aliases": [
+   "domino"
+  ]
+ },
+ "Drupal": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "DOC Cop": {
+  "category": "education",
+  "aliases": []
+ },
+ "iParadigms Turnitin": {
+  "category": "education",
+  "aliases": []
+ },
+ "Sakai CLE": {
+  "category": "education",
+  "aliases": []
+ },
+ "Trimble SketchUp Pro": {
+  "category": "outils_transversaux",
+  "aliases": []
+ },
+ "McAfee": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "GitHub": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Atlassian Confluence": {
+  "category": "outils_transversaux",
+  "aliases": [
+   "confluence"
+  ]
+ },
+ "Adobe ActionScript": {
+  "category": "outils_transversaux",
+  "aliases": [
+   "actionscript"
+  ]
+ },
+ "Apache Pig": {
+  "category": "outils_transversaux",
+  "aliases": []
+ },
+ "Microsoft Teams": {
+  "category": "outils_transversaux",
+  "aliases": []
+ },
+ "Moodle": {
+  "category": "education",
+  "aliases": []
+ },
+ "Apache Hive": {
+  "category": "outils_transversaux",
+  "aliases": []
+ },
+ "Eclipse IDE": {
+  "category": "outils_transversaux",
+  "aliases": []
+ },
+ "Microsoft .NET Framework": {
+  "category": "informatique",
+  "aliases": [
+   ".net framework"
+  ]
+ },
+ "Google Ads": {
+  "category": "management",
+  "aliases": []
+ },
+ "Marketo Marketing Automation": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "NoSQL": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Autodesk AutoCAD Civil 3D": {
+  "category": "ingenierie",
+  "aliases": [
+   "autocad civil 3d"
+  ]
+ },
+ "Formula translation/translator FORTRAN": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Wolfram Research Mathematica": {
+  "category": "outils_transversaux",
+  "aliases": []
+ },
+ "Oracle Eloqua": {
+  "category": "informatique",
+  "aliases": [
+   "eloqua"
+  ]
+ },
+ "Oracle Taleo": {
+  "category": "outils_transversaux",
+  "aliases": [
+   "taleo"
+  ]
+ },
+ "Apache Cassandra": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Microsoft PowerShell": {
+  "category": "informatique",
+  "aliases": [
+   "powershell"
+  ]
+ },
+ "Oracle Solaris": {
+  "category": "informatique",
+  "aliases": [
+   "solaris"
+  ]
+ },
+ "Puppet": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Apache HTTP Server": {
+  "category": "outils_transversaux",
+  "aliases": []
+ },
+ "IBM Lotus 1-2-3": {
+  "category": "outils_transversaux",
+  "aliases": [
+   "lotus 1-2-3"
+  ]
+ },
+ "Wireshark": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Cisco Webex": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Amazon Redshift": {
+  "category": "informatique",
+  "aliases": [
+   "redshift"
+  ]
+ },
+ "Microsoft Windows Server": {
+  "category": "informatique",
+  "aliases": [
+   "windows server"
+  ]
+ },
+ "ADP Workforce Now": {
+  "category": "management",
+  "aliases": []
+ },
+ "IBM InfoSphere DataStage": {
+  "category": "informatique",
+  "aliases": [
+   "infosphere datastage"
+  ]
+ },
+ "Mozilla Firefox": {
+  "category": "outils_transversaux",
+  "aliases": []
+ },
+ "Apache Solr": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Oracle JavaServer Pages JSP": {
+  "category": "informatique",
+  "aliases": [
+   "javaserver pages jsp"
+  ]
+ },
+ "IBM WebSphere": {
+  "category": "informatique",
+  "aliases": [
+   "websphere"
+  ]
+ },
+ "JavaScript Object Notation JSON": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Google Slides": {
+  "category": "finance_gestion",
+  "aliases": [
+   "slides"
+  ]
+ },
+ "Oracle WebLogic Server": {
+  "category": "informatique",
+  "aliases": [
+   "weblogic server"
+  ]
+ },
+ "Microsoft Power BI": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "AJAX": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "UNIX Shell": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Airtable": {
+  "category": "management",
+  "aliases": []
+ },
+ "Quest Erwin Data Modeler": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "LogMeIn GoToMeeting": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Apache Groovy": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Verilog": {
+  "category": "ingenierie",
+  "aliases": []
+ },
+ "Apache Struts": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Apache Subversion SVN": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Corel CorelDraw Graphics Suite": {
+  "category": "outils_transversaux",
+  "aliases": []
+ },
+ "Flipgrid": {
+  "category": "education",
+  "aliases": []
+ },
+ "Job control language JCL": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Nagios": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Veritas NetBackup": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Ruby on Rails": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Apache Tomcat": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Hewlett Packard HP-UX": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "VMware": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "FaceTime": {
+  "category": "outils_transversaux",
+  "aliases": []
+ },
+ "Google Classroom": {
+  "category": "outils_transversaux",
+  "aliases": []
+ },
+ "Ubuntu": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "GE Healthcare Centricity EMR": {
+  "category": "sante",
+  "aliases": []
+ },
+ "Microsoft OneNote": {
+  "category": "finance_gestion",
+  "aliases": [
+   "onenote"
+  ]
+ },
+ "WordPress": {
+  "category": "communication_arts",
+  "aliases": []
+ },
+ "LAMP Stack": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "QuarkXPress": {
+  "category": "outils_transversaux",
+  "aliases": []
+ },
+ "Enterprise JavaBeans": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "KornShell": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Hewlett Packard LoadRunner": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Chef": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Apple Safari": {
+  "category": "outils_transversaux",
+  "aliases": [
+   "safari"
+  ]
+ },
+ "Adobe PageMaker": {
+  "category": "outils_transversaux",
+  "aliases": [
+   "pagemaker"
+  ]
+ },
+ "Nearpod": {
+  "category": "education",
+  "aliases": []
+ },
+ "Google Sites": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Microsoft SharePoint Server": {
+  "category": "outils_transversaux",
+  "aliases": [
+   "sharepoint server"
+  ]
+ },
+ "Red Hat WildFly": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "3M Post-it App": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Amazon DynamoDB": {
+  "category": "informatique",
+  "aliases": [
+   "dynamodb"
+  ]
+ },
+ "Atlassian Bamboo": {
+  "category": "informatique",
+  "aliases": [
+   "bamboo"
+  ]
+ },
+ "Apache Ant": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Mathsoft Mathcad": {
+  "category": "ingenierie",
+  "aliases": []
+ },
+ "SAP BusinessObjects Crystal Reports": {
+  "category": "management",
+  "aliases": [
+   "businessobjects crystal reports"
+  ]
+ },
+ "Schoology": {
+  "category": "education",
+  "aliases": []
+ },
+ "Transact-SQL": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Insightful S-PLUS": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "MathWorks Simulink": {
+  "category": "ingenierie",
+  "aliases": []
+ },
+ "Objective C": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Warehouse management system WMS": {
+  "category": "transport",
+  "aliases": []
+ },
+ "ServiceNow": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Microsoft ActiveX": {
+  "category": "informatique",
+  "aliases": [
+   "activex"
+  ]
+ },
+ "Oracle JDBC": {
+  "category": "informatique",
+  "aliases": [
+   "jdbc"
+  ]
+ },
+ "Bizmatics PrognoCIS EMR": {
+  "category": "sante",
+  "aliases": []
+ },
+ "Apple Keynote": {
+  "category": "management",
+  "aliases": [
+   "keynote",
+   "apple iwork keynote"
+  ]
+ },
+ "LogMeIn GoToWebinar": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Padlet": {
+  "category": "education",
+  "aliases": []
+ },
+ "ESRI ArcInfo": {
+  "category": "sciences",
+  "aliases": []
+ },
+ "Apple iOS": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Microsoft Visual Basic.NET": {
+  "category": "informatique",
+  "aliases": [
+   "visual basic.net"
+  ]
+ },
+ "Management information systems MIS": {
+  "category": "outils_transversaux",
+  "aliases": []
+ },
+ "Jupyter Notebook": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Oracle Fusion Middleware": {
+  "category": "informatique",
+  "aliases": [
+   "fusion middleware"
+  ]
+ },
+ "Cisco IOS": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Hibernate ORM": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Practice management software PMS": {
+  "category": "sante",
+  "aliases": []
+ },
+ "Adobe Premiere Pro": {
+  "category": "communication_arts",
+  "aliases": [
+   "premiere pro"
+  ]
+ },
+ "Backbone.js": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Leica Geosystems ERDAS IMAGINE": {
+  "category": "sciences",
+  "aliases": []
+ },
+ "Maplesoft Maple": {
+  "category": "ingenierie",
+  "aliases": []
+ },
+ "Common Curriculum": {
+  "category": "education",
+  "aliases": []
+ },
+ "Seesaw": {
+  "category": "education",
+  "aliases": []
+ },
+ "Turtle Creek Software Goldenseal": {
+  "category": "construction",
+  "aliases": []
+ },
+ "Microsoft ASP.NET Core MVC": {
+  "category": "informatique",
+  "aliases": [
+   "asp.net core mvc"
+  ]
+ },
+ "Salesforce Visualforce": {
+  "category": "informatique",
+  "aliases": [
+   "visualforce"
+  ]
+ },
+ "Microsoft Active Directory": {
+  "category": "informatique",
+  "aliases": [
+   "active directory"
+  ]
+ },
+ "Red Hat OpenShift": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Jenkins CI": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Autodesk Maya": {
+  "category": "outils_transversaux",
+  "aliases": [
+   "maya"
+  ]
+ },
+ "Adobe FreeHand MX": {
+  "category": "communication_arts",
+  "aliases": [
+   "freehand mx"
+  ]
+ },
+ "Mentimeter": {
+  "category": "management",
+  "aliases": []
+ },
+ "Kronos Workforce Timekeeper": {
+  "category": "administratif",
+  "aliases": []
+ },
+ "ParentSquare": {
+  "category": "communication_arts",
+  "aliases": []
+ },
+ "Quicken": {
+  "category": "administratif",
+  "aliases": []
+ },
+ "IBM DB2": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "SOAPware EMR": {
+  "category": "sante",
+  "aliases": []
+ },
+ "Henry Schein Dentrix": {
+  "category": "sante",
+  "aliases": []
+ },
+ "STATISTICA": {
+  "category": "sciences",
+  "aliases": []
+ },
+ "Google Android": {
+  "category": "informatique",
+  "aliases": [
+   "android"
+  ]
+ },
+ "Allscripts Professional EHR": {
+  "category": "sante",
+  "aliases": []
+ },
+ "Magellan Firmware": {
+  "category": "ingenierie",
+  "aliases": []
+ },
+ "Microsoft Edge": {
+  "category": "vente",
+  "aliases": [
+   "edge",
+   "ugs solid edge",
+   "siemens solid edge"
+  ]
+ },
+ "Operational databases": {
+  "category": "production",
+  "aliases": []
+ },
+ "Canva": {
+  "category": "communication_arts",
+  "aliases": []
+ },
+ "WeVideo": {
+  "category": "management",
+  "aliases": []
+ },
+ "Ada": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "ChartWare EMR": {
+  "category": "sante",
+  "aliases": []
+ },
+ "RESTful API": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "McNeel Rhinoceros 3D": {
+  "category": "ingenierie",
+  "aliases": []
+ },
+ "Adobe Audition": {
+  "category": "communication_arts",
+  "aliases": [
+   "audition"
+  ]
+ },
+ "Greenway Medical Technologies PrimeSUITE": {
+  "category": "sante",
+  "aliases": []
+ },
+ "Salesforce.com Salesforce CRM": {
+  "category": "management",
+  "aliases": []
+ },
+ "Siemens NX": {
+  "category": "ingenierie",
+  "aliases": []
+ },
+ "Adobe FrameMaker": {
+  "category": "communication_arts",
+  "aliases": [
+   "framemaker"
+  ]
+ },
+ "MicroFocus GroupWise": {
+  "category": "management",
+  "aliases": []
+ },
+ "Microsoft Visual FoxPro": {
+  "category": "informatique",
+  "aliases": [
+   "visual foxpro"
+  ]
+ },
+ "Distributed control system DCS": {
+  "category": "management",
+  "aliases": []
+ },
+ "Intrado SchoolMessenger": {
+  "category": "administratif",
+  "aliases": []
+ },
+ "Prolog": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "1CadCam Unigraphics": {
+  "category": "ingenierie",
+  "aliases": []
+ },
+ "Edmodo": {
+  "category": "education",
+  "aliases": []
+ },
+ "GalacTek ECLIPSE": {
+  "category": "sante",
+  "aliases": []
+ },
+ "Apple iMovie": {
+  "category": "management",
+  "aliases": [
+   "imovie"
+  ]
+ },
+ "Screencast-O-Matic": {
+  "category": "finance_gestion",
+  "aliases": []
+ },
+ "TikTok": {
+  "category": "communication_arts",
+  "aliases": []
+ },
+ "Google Gmail": {
+  "category": "management",
+  "aliases": [
+   "gmail"
+  ]
+ },
+ "Adobe Flex": {
+  "category": "informatique",
+  "aliases": [
+   "flex"
+  ]
+ },
+ "AVEVA InTouch HMI": {
+  "category": "ingenierie",
+  "aliases": []
+ },
+ "Oracle HRIS": {
+  "category": "management",
+  "aliases": [
+   "hris"
+  ]
+ },
+ "HEC-RAS": {
+  "category": "ingenierie",
+  "aliases": []
+ },
+ "Esri ArcGIS": {
+  "category": "finance_gestion",
+  "aliases": []
+ },
+ "Kahoot!": {
+  "category": "education",
+  "aliases": []
+ },
+ "SAS JMP": {
+  "category": "finance_gestion",
+  "aliases": []
+ },
+ "SAP Adaptive Server Enterprise": {
+  "category": "informatique",
+  "aliases": [
+   "adaptive server enterprise"
+  ]
+ },
+ "Snort": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Cerner Millennium": {
+  "category": "sante",
+  "aliases": []
+ },
+ "SynaMed EMR": {
+  "category": "sante",
+  "aliases": []
+ },
+ "Border Gateway Protocol BGP": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Software libraries": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Autodesk Inventor": {
+  "category": "ingenierie",
+  "aliases": [
+   "inventor"
+  ]
+ },
+ "Corel Painter": {
+  "category": "communication_arts",
+  "aliases": []
+ },
+ "Corel Paint Shop Pro": {
+  "category": "education",
+  "aliases": []
+ },
+ "Allscripts PM": {
+  "category": "sante",
+  "aliases": []
+ },
+ "athenahealth athenaCollector": {
+  "category": "sante",
+  "aliases": []
+ },
+ "CareCloud Central": {
+  "category": "sante",
+  "aliases": []
+ },
+ "Cerner PowerWorks Practice Management": {
+  "category": "sante",
+  "aliases": []
+ },
+ "Epic Practice Management": {
+  "category": "sante",
+  "aliases": []
+ },
+ "HealthFusion MediTouch": {
+  "category": "sante",
+  "aliases": []
+ },
+ "Kareo Practice Management": {
+  "category": "sante",
+  "aliases": []
+ },
+ "McKesson Practice Plus": {
+  "category": "sante",
+  "aliases": []
+ },
+ "Modernizing Medicine Practice Management": {
+  "category": "sante",
+  "aliases": []
+ },
+ "simplifyMD": {
+  "category": "sante",
+  "aliases": []
+ },
+ "WRSHealth EMR": {
+  "category": "sante",
+  "aliases": []
+ },
+ "HMS": {
+  "category": "sante",
+  "aliases": []
+ },
+ "Laboratory information system LIS": {
+  "category": "sante",
+  "aliases": []
+ },
+ "HCSS HeavyJob": {
+  "category": "management",
+  "aliases": []
+ },
+ "CNC Mastercam": {
+  "category": "ingenierie",
+  "aliases": []
+ },
+ "IBM Maximo Asset Management": {
+  "category": "maintenance",
+  "aliases": [
+   "maximo asset management"
+  ]
+ },
+ "Canu": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Corel QuattroPro": {
+  "category": "finance_gestion",
+  "aliases": []
+ },
+ "IBM Rational ClearQuest": {
+  "category": "informatique",
+  "aliases": [
+   "rational clearquest"
+  ]
+ },
+ "Tadpoles": {
+  "category": "education",
+  "aliases": []
+ },
+ "Google Sheets": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "CPR Visual Estimator": {
+  "category": "finance_gestion",
+  "aliases": []
+ },
+ "Online databases": {
+  "category": "finance_gestion",
+  "aliases": []
+ },
+ "Customer information databases": {
+  "category": "services_personne",
+  "aliases": []
+ },
+ "IBM Rational ClearCase": {
+  "category": "informatique",
+  "aliases": [
+   "rational clearcase"
+  ]
+ },
+ "MicroFour PracticeStudio.NET EMR": {
+  "category": "sante",
+  "aliases": []
+ },
+ "IBM WebSphere MQ": {
+  "category": "informatique",
+  "aliases": [
+   "websphere mq"
+  ]
+ },
+ "Amazon Kinesis": {
+  "category": "informatique",
+  "aliases": [
+   "kinesis"
+  ]
+ },
+ "Interface definition language IDL": {
+  "category": "sciences",
+  "aliases": []
+ },
+ "Autodesk 3ds Max": {
+  "category": "communication_arts",
+  "aliases": [
+   "3ds max"
+  ]
+ },
+ "RockWare ArcMap": {
+  "category": "sciences",
+  "aliases": []
+ },
+ "Ansys Fluent": {
+  "category": "ingenierie",
+  "aliases": []
+ },
+ "EasyCBM": {
+  "category": "education",
+  "aliases": []
+ },
+ "Thomson Reuters Westlaw": {
+  "category": "juridique",
+  "aliases": []
+ },
+ "Quizlet": {
+  "category": "education",
+  "aliases": []
+ },
+ "HCSS HeavyBid": {
+  "category": "management",
+  "aliases": []
+ },
+ "Act!": {
+  "category": "management",
+  "aliases": []
+ },
+ "Microsoft FrontPage": {
+  "category": "management",
+  "aliases": [
+   "frontpage"
+  ]
+ },
+ "Adobe Acrobat Reader": {
+  "category": "management",
+  "aliases": [
+   "acrobat reader"
+  ]
+ },
+ "Poll Everywhere": {
+  "category": "management",
+  "aliases": []
+ },
+ "SolarWinds": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Plexis Software Plexis POS": {
+  "category": "restauration",
+  "aliases": []
+ },
+ "Cisco Systems CiscoWorks": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "SAP BusinessObjects Data Integrator": {
+  "category": "finance_gestion",
+  "aliases": [
+   "businessobjects data integrator"
+  ]
+ },
+ "Aptech Systems GAUSS": {
+  "category": "sciences",
+  "aliases": []
+ },
+ "IBM Rational Rose XDE": {
+  "category": "informatique",
+  "aliases": [
+   "rational rose xde"
+  ]
+ },
+ "Amkai AmkaiCharts": {
+  "category": "sante",
+  "aliases": []
+ },
+ "Medscribbler Enterprise": {
+  "category": "sante",
+  "aliases": []
+ },
+ "SAP PowerBuilder": {
+  "category": "informatique",
+  "aliases": [
+   "powerbuilder"
+  ]
+ },
+ "Autodesk Land Desktop": {
+  "category": "ingenierie",
+  "aliases": [
+   "land desktop"
+  ]
+ },
+ "dBASE": {
+  "category": "sciences",
+  "aliases": []
+ },
+ "Dassault Systemes Abaqus": {
+  "category": "ingenierie",
+  "aliases": []
+ },
+ "G-code": {
+  "category": "production",
+  "aliases": []
+ },
+ "Golden Software Surfer": {
+  "category": "sciences",
+  "aliases": []
+ },
+ "Appletree": {
+  "category": "education",
+  "aliases": []
+ },
+ "Edpuzzle": {
+  "category": "education",
+  "aliases": []
+ },
+ "Microsoft Dynamics AX": {
+  "category": "management",
+  "aliases": [
+   "dynamics ax"
+  ]
+ },
+ "Google Looker Analytics": {
+  "category": "informatique",
+  "aliases": [
+   "looker analytics"
+  ]
+ },
+ "Embarcadero Delphi": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Netscape Navigator": {
+  "category": "social",
+  "aliases": []
+ },
+ "Adobe Captivate": {
+  "category": "communication_arts",
+  "aliases": [
+   "captivate"
+  ]
+ },
+ "Bloomz": {
+  "category": "management",
+  "aliases": []
+ },
+ "Desmos": {
+  "category": "education",
+  "aliases": []
+ },
+ "Pear Deck": {
+  "category": "education",
+  "aliases": []
+ },
+ "PCC EHR": {
+  "category": "sante",
+  "aliases": []
+ },
+ "Google Earth Pro": {
+  "category": "management",
+  "aliases": [
+   "earth pro"
+  ]
+ },
+ "Construction Management Software ProEst": {
+  "category": "finance_gestion",
+  "aliases": []
+ },
+ "Xactware Xactimate": {
+  "category": "finance_gestion",
+  "aliases": []
+ },
+ "Microsoft Team Foundation Server": {
+  "category": "informatique",
+  "aliases": [
+   "team foundation server"
+  ]
+ },
+ "Content management systems CMS": {
+  "category": "communication_arts",
+  "aliases": []
+ },
+ "OpenAI ChatGPT": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Oracle SQL Developer": {
+  "category": "informatique",
+  "aliases": [
+   "sql developer"
+  ]
+ },
+ "Apache Airflow": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "List processing language LISP": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Snowflake": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "IBM AIX": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "IBM Middleware": {
+  "category": "informatique",
+  "aliases": [
+   "middleware"
+  ]
+ },
+ "Adobe Director": {
+  "category": "communication_arts",
+  "aliases": [
+   "director"
+  ]
+ },
+ "Systat Software SigmaPlot": {
+  "category": "sciences",
+  "aliases": []
+ },
+ "Cadence PSpice": {
+  "category": "ingenierie",
+  "aliases": []
+ },
+ "Rockwell RSLogix": {
+  "category": "ingenierie",
+  "aliases": []
+ },
+ "Nuance Dragon NaturallySpeaking": {
+  "category": "education",
+  "aliases": []
+ },
+ "Avid Technology Media Composer": {
+  "category": "communication_arts",
+  "aliases": []
+ },
+ "ClassDojo": {
+  "category": "education",
+  "aliases": []
+ },
+ "Maxon Cinema 4D": {
+  "category": "communication_arts",
+  "aliases": []
+ },
+ "Law enforcement information databases": {
+  "category": "securite",
+  "aliases": []
+ },
+ "The General Store": {
+  "category": "restauration",
+  "aliases": []
+ },
+ "On Center Quick Bid": {
+  "category": "construction",
+  "aliases": []
+ },
+ "Oracle Siebel Server Sync": {
+  "category": "management",
+  "aliases": [
+   "siebel server sync"
+  ]
+ },
+ "HEAT Software GoldMine": {
+  "category": "management",
+  "aliases": []
+ },
+ "Apple iWork Pages": {
+  "category": "management",
+  "aliases": [
+   "iwork pages"
+  ]
+ },
+ "Pinterest": {
+  "category": "communication_arts",
+  "aliases": []
+ },
+ "Asana": {
+  "category": "finance_gestion",
+  "aliases": []
+ },
+ "Kapwing": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Adobe Distiller": {
+  "category": "management",
+  "aliases": [
+   "distiller"
+  ]
+ },
+ "ADP Enterprise HR": {
+  "category": "management",
+  "aliases": []
+ },
+ "Sage MAS 200 ERP": {
+  "category": "management",
+  "aliases": []
+ },
+ "Infor ERP SyteLine": {
+  "category": "management",
+  "aliases": []
+ },
+ "Epicor Vantage ERP": {
+  "category": "administratif",
+  "aliases": []
+ },
+ "Sage HRMS": {
+  "category": "management",
+  "aliases": []
+ },
+ "Ultimate Software UltiPro Workplace": {
+  "category": "finance_gestion",
+  "aliases": []
+ },
+ "ESRI ArcPad": {
+  "category": "management",
+  "aliases": []
+ },
+ "MapInfo": {
+  "category": "ingenierie",
+  "aliases": []
+ },
+ "Delcam PowerMILL": {
+  "category": "production",
+  "aliases": []
+ },
+ "Ab Initio": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "PCC Pediatric Partner": {
+  "category": "sante",
+  "aliases": []
+ },
+ "ESRI ArcGIS Spatial Analyst": {
+  "category": "ingenierie",
+  "aliases": []
+ },
+ "ESRI ArcView 3D Analyst": {
+  "category": "education",
+  "aliases": []
+ },
+ "HEC-HMS": {
+  "category": "ingenierie",
+  "aliases": []
+ },
+ "Oracle Reports": {
+  "category": "informatique",
+  "aliases": [
+   "reports"
+  ]
+ },
+ "Analyse-it": {
+  "category": "finance_gestion",
+  "aliases": []
+ },
+ "Sage ERP Accpac": {
+  "category": "finance_gestion",
+  "aliases": []
+ },
+ "IBM Rational RequisitePro": {
+  "category": "informatique",
+  "aliases": [
+   "rational requisitepro"
+  ]
+ },
+ "Intrusion prevention system IPS": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Single sign-on SSO": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Tenable Nessus": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "SAP Concur": {
+  "category": "administratif",
+  "aliases": [
+   "concur"
+  ]
+ },
+ "Adobe ColdFusion": {
+  "category": "informatique",
+  "aliases": [
+   "coldfusion"
+  ]
+ },
+ "Eiffel": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Oracle Application Server": {
+  "category": "informatique",
+  "aliases": [
+   "application server"
+  ]
+ },
+ "OrCAD Capture": {
+  "category": "ingenierie",
+  "aliases": []
+ },
+ "SAP ERP": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Smalltalk": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Tcpdump": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Apache Flume": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Grafana Labs Grafana Cloud": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "NavisWorks Jetstream": {
+  "category": "ingenierie",
+  "aliases": []
+ },
+ "ADO.NET": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Data definition language DDL": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Data manipulation language DML": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "IBM Informix": {
+  "category": "informatique",
+  "aliases": [
+   "informix"
+  ]
+ },
+ "Restructured extended executor REXX": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Apache HBase": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Oracle Business Intelligence Discoverer": {
+  "category": "informatique",
+  "aliases": [
+   "business intelligence discoverer"
+  ]
+ },
+ "Extensible stylesheet language XSL": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "MUMPS M": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Pascal": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Unity Technologies Unity": {
+  "category": "communication_arts",
+  "aliases": []
+ },
+ "ESRI ArcIMS": {
+  "category": "sciences",
+  "aliases": []
+ },
+ "Rockwell Automation Arena": {
+  "category": "ingenierie",
+  "aliases": []
+ },
+ "Econometric Software LIMDEP": {
+  "category": "sciences",
+  "aliases": []
+ },
+ "ClustalW": {
+  "category": "sciences",
+  "aliases": []
+ },
+ "Autodesk 3ds Max Design": {
+  "category": "communication_arts",
+  "aliases": [
+   "3ds max design"
+  ]
+ },
+ "AutoDesSys form Z": {
+  "category": "communication_arts",
+  "aliases": []
+ },
+ "Bentley Systems InRoads Suite": {
+  "category": "ingenierie",
+  "aliases": []
+ },
+ "Trimble Terramodel": {
+  "category": "ingenierie",
+  "aliases": []
+ },
+ "MAYA Nastran": {
+  "category": "ingenierie",
+  "aliases": []
+ },
+ "Microsoft Paint": {
+  "category": "ingenierie",
+  "aliases": [
+   "paint"
+  ]
+ },
+ "Litchi": {
+  "category": "sciences",
+  "aliases": []
+ },
+ "ACD Systems Canvas": {
+  "category": "sciences",
+  "aliases": []
+ },
+ "DesignWare 3D EyeWitness": {
+  "category": "securite",
+  "aliases": []
+ },
+ "SmartDraw Legal": {
+  "category": "securite",
+  "aliases": []
+ },
+ "Audacity": {
+  "category": "education",
+  "aliases": []
+ },
+ "Epocrates": {
+  "category": "sante",
+  "aliases": []
+ },
+ "Construction Software Center EasyEst": {
+  "category": "construction",
+  "aliases": []
+ },
+ "Insight Direct ServiceCEO": {
+  "category": "construction",
+  "aliases": []
+ },
+ "Sparta Systems TrackWise": {
+  "category": "management",
+  "aliases": []
+ },
+ "Google": {
+  "category": "finance_gestion",
+  "aliases": []
+ },
+ "Metasploit": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Guidance Software EnCase Enterprise": {
+  "category": "finance_gestion",
+  "aliases": []
+ },
+ "TechSmith Camtasia": {
+  "category": "finance_gestion",
+  "aliases": []
+ },
+ "GitLab": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Autodesk Navisworks": {
+  "category": "ingenierie",
+  "aliases": [
+   "navisworks"
+  ]
+ },
+ "Atlassian Bitbucket": {
+  "category": "informatique",
+  "aliases": [
+   "bitbucket"
+  ]
+ },
+ "Microsoft Azure DevOps Services": {
+  "category": "informatique",
+  "aliases": [
+   "azure devops services"
+  ]
+ },
+ "Microsoft Power Automate": {
+  "category": "informatique",
+  "aliases": [
+   "power automate"
+  ]
+ },
+ "Apache JMeter": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "SystemVerilog": {
+  "category": "ingenierie",
+  "aliases": []
+ },
+ "RockWare MODFLOW": {
+  "category": "ingenierie",
+  "aliases": []
+ },
+ "Intuit TurboTax": {
+  "category": "finance_gestion",
+  "aliases": []
+ },
+ "Portswigger BurP Suite": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "TestNG": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Unreal Technology Unreal Engine": {
+  "category": "communication_arts",
+  "aliases": []
+ },
+ "Tool command language Tcl": {
+  "category": "ingenierie",
+  "aliases": []
+ },
+ "QGIS": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Siemens Teamcenter": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "OpenRoads Designer": {
+  "category": "ingenierie",
+  "aliases": []
+ },
+ "Qualtrics Insight": {
+  "category": "sciences",
+  "aliases": []
+ },
+ "On Center On-Screen Takeoff": {
+  "category": "finance_gestion",
+  "aliases": []
+ },
+ "Bing Ads": {
+  "category": "finance_gestion",
+  "aliases": []
+ },
+ "Nmap": {
+  "category": "finance_gestion",
+  "aliases": []
+ },
+ "Qualys Cloud Platform": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "ESRI ArcGIS ArcPy": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "ESRI ArcGIS Survey 123": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Rust programming language": {
+  "category": "informatique",
+  "aliases": []
+ },
+ "Chaos Enscape": {
+  "category": "ingenierie",
+  "aliases": []
+ },
+ "PCI Express PCIe": {
+  "category": "ingenierie",
+  "aliases": []
+ },
+ "ETAP": {
+  "category": "ingenierie",
+  "aliases": []
+ },
+ "Zemax": {
+  "category": "ingenierie",
+  "aliases": []
+ },
+ "PVsyst": {
+  "category": "ingenierie",
+  "aliases": []
+ },
+ "DaVinci Resolve": {
+  "category": "communication_arts",
+  "aliases": []
+ },
+ "Autodesk Fusion 360": {
+  "category": "production",
+  "aliases": [
+   "fusion 360"
+  ]
+ },
+ "Outage management system OMS": {
+  "category": "production",
+  "aliases": []
+ },
+ "SAP": {
+  "category": "outils_transversaux",
+  "aliases": [
+   "sap s/4hana",
+   "sap hana"
+  ]
+ },
+ "QuickBooks": {
+  "category": "finance_gestion",
+  "aliases": [
+   "quickbooks online"
+  ]
+ },
+ "Sage": {
+  "category": "finance_gestion",
+  "aliases": [
+   "sage 50",
+   "sage 100",
+   "sage compta"
+  ]
+ },
+ "Négociation": {
+  "category": "competence_transversale",
+  "aliases": [
+   "negotiation",
+   "négociation commerciale"
+  ]
+ },
+ "Gestion du temps": {
+  "category": "competence_transversale",
+  "aliases": [
+   "time management",
+   "gestion des priorités"
+  ]
+ },
+ "Esprit critique": {
+  "category": "competence_transversale",
+  "aliases": [
+   "critical thinking",
+   "pensée critique"
+  ]
+ },
+ "Écoute active": {
+  "category": "competence_transversale",
+  "aliases": [
+   "active listening"
+  ]
+ },
+ "Résolution de problèmes": {
+  "category": "competence_transversale",
+  "aliases": [
+   "problem solving",
+   "complex problem solving",
+   "résolution de problème"
+  ]
+ },
+ "Prise de décision": {
+  "category": "competence_transversale",
+  "aliases": [
+   "decision making",
+   "judgment and decision making"
+  ]
+ },
+ "Coordination": {
+  "category": "competence_transversale",
+  "aliases": [
+   "coordination d'équipe",
+   "team coordination"
+  ]
+ },
+ "Gestion d'équipe": {
+  "category": "competence_transversale",
+  "aliases": [
+   "management d'équipe",
+   "team management",
+   "encadrement d'équipe"
+  ]
+ },
+ "Gestion budgétaire": {
+  "category": "competence_transversale",
+  "aliases": [
+   "gestion de budget",
+   "budget management",
+   "gestion financière"
+  ]
+ },
+ "Orientation client": {
+  "category": "competence_transversale",
+  "aliases": [
+   "service client",
+   "customer service",
+   "relation client"
+  ]
+ },
+ "Persuasion": {
+  "category": "competence_transversale",
+  "aliases": [
+   "persuasion",
+   "argumentation commerciale"
+  ]
+ },
+ "Formation et pédagogie": {
+  "category": "competence_transversale",
+  "aliases": [
+   "instructing",
+   "pédagogie",
+   "animation de formation"
+  ]
+ },
+ "Contrôle qualité": {
+  "category": "competence_transversale",
+  "aliases": [
+   "quality control",
+   "qualité",
+   "contrôle de la qualité"
+  ]
+ },
+ "Analyse des opérations": {
+  "category": "competence_transversale",
+  "aliases": [
+   "operations analysis",
+   "analyse opérationnelle"
+  ]
+ },
+ "Dépannage": {
+  "category": "competence_transversale",
+  "aliases": [
+   "troubleshooting",
+   "diagnostic de pannes",
+   "maintenance corrective"
+  ]
+ }
+}

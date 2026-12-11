@@ -1,0 +1,140 @@
+<div class="container py-4">
+  <a routerLink="/offres" class="btn btn-link px-0 mb-3"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Retour aux offres</a>
+
+  @if (loading()) {
+    <app-loading />
+  } @else if (loadError(); as err) {
+    <div class="alert alert-danger" role="alert">{{ err.status === 404 ? 'Cette offre n\'existe pas ou n\'est plus disponible.' : err.detail }}</div>
+  } @else if (offer(); as o) {
+    <div class="row g-4">
+      <article class="col-lg-8">
+        <header class="detail-head">
+          <span class="tm-avatar detail-mark" [style.--hue]="hue()" aria-hidden="true">{{ initials() }}</span>
+          <div class="min-w-0 flex-grow-1">
+            <h1 class="detail-title">{{ o.title }}</h1>
+            <p class="detail-company">
+              <i class="bi bi-building me-1" aria-hidden="true"></i>{{ o.companyName || 'Entreprise' }}
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+              <span class="tm-chip tm-chip-green">{{ o.contractType | label: 'contract' }}</span>
+              @if (o.location) {
+                <span class="tm-chip tm-chip-gray"><i class="bi bi-geo-alt me-1" aria-hidden="true"></i>{{ o.location }}</span>
+              }
+              @if (o.status === 'CLOSED') {
+                <span class="tm-chip tm-chip-gray">Clôturée</span>
+              }
+            </div>
+          </div>
+        </header>
+
+        <section class="detail-card">
+          <h2>Description du poste</h2>
+          <p class="description">{{ o.description }}</p>
+        </section>
+
+        @if (o.skills.length) {
+          <section class="detail-card">
+            <h2>Compétences</h2>
+            @if (hasMandatory()) {
+              <p class="mb-1 small text-secondary">Obligatoires</p>
+              <p>
+                @for (s of o.skills; track s.name) {
+                  @if (s.mandatory) {
+                    <span class="tm-chip tm-chip-blue skill-chip me-1 mb-1">{{ s.name }}</span>
+                  }
+                }
+              </p>
+            }
+            @if (hasOptional()) {
+              <p class="mb-1 small text-secondary">Appréciées</p>
+              <p class="mb-0">
+                @for (s of o.skills; track s.name) {
+                  @if (!s.mandatory) {
+                    <span class="tm-chip tm-chip-gray skill-chip me-1 mb-1">{{ s.name }}</span>
+                  }
+                }
+              </p>
+            }
+          </section>
+        }
+      </article>
+
+      <aside class="col-lg-4">
+        <div class="detail-card side">
+          <h2>Aperçu de l'offre</h2>
+          <ul class="overview">
+            <li>
+              <i class="bi bi-clock" aria-hidden="true"></i>
+              <div><span>Date de publication</span><strong>{{ o.createdAt | date: 'dd/MM/yyyy' }}</strong></div>
+            </li>
+            <li>
+              <i class="bi bi-check-circle" aria-hidden="true"></i>
+              <div><span>Type de contrat</span><strong>{{ o.contractType | label: 'contract' }}</strong></div>
+            </li>
+            @if (o.location) {
+              <li>
+                <i class="bi bi-geo-alt" aria-hidden="true"></i>
+                <div><span>Lieu</span><strong>{{ o.location }}</strong></div>
+              </li>
+            }
+            @if (o.minYearsExperience !== null) {
+              <li>
+                <i class="bi bi-bar-chart" aria-hidden="true"></i>
+                <div><span>Expérience demandée</span><strong>{{ o.minYearsExperience }} an(s) minimum</strong></div>
+              </li>
+            }
+            @if (o.salaryMin || o.salaryMax) {
+              <li>
+                <i class="bi bi-cash-stack" aria-hidden="true"></i>
+                <div>
+                  <span>Salaire</span>
+                  <strong>
+                    {{ o.salaryMin | currency: 'MAD' : 'symbol-narrow' : '1.0-0' }} à
+                    {{ o.salaryMax | currency: 'MAD' : 'symbol-narrow' : '1.0-0' }}
+                  </strong>
+                </div>
+              </li>
+            }
+          </ul>
+
+          <div class="apply-zone">
+            @if (applied()) {
+              <div class="alert alert-success mb-0" role="status">
+                <i class="bi bi-check-circle me-1" aria-hidden="true"></i>Candidature envoyée.
+                <a routerLink="/candidat/candidatures" class="alert-link">Voir mes candidatures</a>
+              </div>
+            } @else if (canApply()) {
+              @if (applyError(); as err) {
+                <div class="alert alert-warning" role="alert">
+                  {{ err.detail }}
+                  @if (err.code === 'CV_REQUIRED' || err.code === 'CV_NOT_CONFIRMED') {
+                    <a routerLink="/candidat/cv" class="alert-link d-block mt-1">Aller à mon CV</a>
+                  }
+                </div>
+              }
+              <button type="button" class="btn btn-primary w-100" [disabled]="applying()" (click)="apply()">
+                @if (applying()) {
+                  <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>
+                }
+                Postuler
+              </button>
+            } @else if (o.status === 'CLOSED') {
+              <p class="text-secondary mb-0">Cette offre est clôturée.</p>
+            } @else if (!auth.authenticated()) {
+              <p class="small">Connectez-vous pour postuler avec votre CV.</p>
+              <div class="d-grid gap-2">
+                <button type="button" class="btn btn-primary" (click)="login()">Se connecter</button>
+                <button type="button" class="btn btn-outline-primary" (click)="register()">Créer un compte</button>
+              </div>
+            } @else if (canEdit()) {
+              <a [routerLink]="['/recruteur/offres', o.id, 'candidatures']" class="btn btn-primary w-100 mb-2">Voir les candidatures</a>
+              <a [routerLink]="['/recruteur/offres', o.id, 'modifier']" class="btn btn-outline-secondary w-100">Modifier l'offre</a>
+            } @else {
+              <p class="small text-secondary mb-0">Seuls les comptes candidats peuvent postuler.</p>
+            }
+          </div>
+        </div>
+      </aside>
+    </div>
+  }
+</div>

@@ -1,0 +1,255 @@
+<div class="dash-page">
+  <app-page-header title="Mon CV" subtitle="Déposez votre CV, vérifiez ce que nous en avons extrait, puis validez-le pour pouvoir postuler." />
+
+  @if (loading()) {
+    <app-loading label="Chargement de votre CV…" />
+  } @else if (loadError(); as err) {
+    <div class="alert alert-danger" role="alert">{{ err.detail }}</div>
+  } @else {
+    <!-- Étape 1 : dépôt -->
+    <section class="card mb-4" aria-labelledby="upload-title">
+      <div class="card-body">
+        <h2 id="upload-title" class="h5">{{ cv() ? 'Remplacer mon CV' : '1. Déposer mon CV' }}</h2>
+        <label
+          class="drop-zone d-block text-center rounded p-4"
+          [class.dragging]="dragging()"
+          for="cv-file"
+          (dragover)="onDragOver($event)"
+          (dragleave)="dragging.set(false)"
+          (drop)="onDrop($event)"
+        >
+          @if (uploading()) {
+            <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Analyse en cours… (quelques secondes)
+          } @else {
+            <i class="bi bi-cloud-upload fs-2 d-block mb-1" aria-hidden="true"></i>
+            <span>Glissez votre fichier ici ou <span class="text-primary text-decoration-underline">parcourez</span></span>
+            <small class="d-block text-secondary">PDF ou Word (.docx), 5 Mo maximum</small>
+          }
+        </label>
+        <input id="cv-file" type="file" class="visually-hidden" accept=".pdf,.docx" [disabled]="uploading()" (change)="onFileSelected($event)" />
+        @if (uploadError(); as msg) {
+          <div class="alert alert-danger mt-3 mb-0" role="alert">{{ msg }}</div>
+        }
+        @if (cv()) {
+          <p class="small text-secondary mt-2 mb-0">Un nouveau CV remplace l'actuel et devra être validé à nouveau. Vos candidatures déjà envoyées gardent le CV avec lequel elles ont été déposées.</p>
+        }
+      </div>
+    </section>
+
+    @if (cv(); as c) {
+      @switch (c.status) {
+        @case ('PENDING') {
+          <div class="alert alert-info d-flex align-items-center gap-2" role="status">
+            <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+            <span>Votre CV « {{ c.fileName }} » est reçu. L'analyse est en attente : cette page se met à jour toute seule.</span>
+          </div>
+        }
+        @case ('FAILED') {
+          <div class="alert alert-danger" role="alert">
+            L'analyse de « {{ c.fileName }} » a échoué : {{ c.parsingError || 'raison inconnue' }}. Déposez une autre version de votre CV ci-dessus.
+          </div>
+        }
+        @case ('DONE') {
+          <!-- Étape 2 : relecture -->
+          @if (c.confirmed) {
+            <div class="alert alert-success d-flex flex-wrap justify-content-between align-items-center gap-2" role="status">
+              <span><i class="bi bi-patch-check-fill me-1" aria-hidden="true"></i>CV validé le {{ c.confirmedAt | date: 'dd/MM/yyyy à HH:mm' }}. Vous pouvez postuler.</span>
+              <a routerLink="/offres" class="btn btn-success btn-sm">Voir les offres</a>
+            </div>
+          } @else {
+            <div class="alert alert-warning" role="alert">
+              <strong>2. Vérifiez vos informations.</strong> L'extraction est automatique et peut comporter des erreurs. Corrigez ce qui doit l'être, puis validez : sans validation, vous ne pouvez pas postuler.
+            </div>
+          }
+          @for (w of c.warnings; track w) {
+            <div class="alert alert-secondary py-2" role="note"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>{{ w }}</div>
+          }
+
+          <form [formGroup]="form" (ngSubmit)="save(true)" novalidate>
+            <section class="card mb-4" aria-labelledby="id-title">
+              <div class="card-body">
+                <h2 id="id-title" class="h5 mb-3">Identité et contact</h2>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="cv-name" class="form-label">Nom complet</label>
+                    <input id="cv-name" class="form-control" formControlName="fullName" autocomplete="name" />
+                  </div>
+                  <div class="col-md-6">
+                    <label for="cv-email" class="form-label">E-mail</label>
+                    <input id="cv-email" type="email" class="form-control" formControlName="email" [class.is-invalid]="invalid(form.controls.email)" autocomplete="email" />
+                    <div class="invalid-feedback">Adresse e-mail invalide.</div>
+                  </div>
+                  <div class="col-md-4">
+                    <label for="cv-phone" class="form-label">Téléphone</label>
+                    <input id="cv-phone" type="tel" class="form-control" formControlName="phone" autocomplete="tel" />
+                  </div>
+                  <div class="col-md-4">
+                    <label for="cv-linkedin" class="form-label">LinkedIn</label>
+                    <input id="cv-linkedin" class="form-control" formControlName="linkedinUrl" />
+                  </div>
+                  <div class="col-md-4">
+                    <label for="cv-github" class="form-label">GitHub</label>
+                    <input id="cv-github" class="form-control" formControlName="githubUrl" />
+                  </div>
+                  <div class="col-md-6">
+                    <label for="cv-level" class="form-label">Niveau d'études</label>
+                    <input id="cv-level" class="form-control" formControlName="educationLevel" placeholder="ex. Bac+5" />
+                  </div>
+                  <div class="col-md-6">
+                    <label for="cv-years" class="form-label">Années d'expérience</label>
+                    <input id="cv-years" type="number" min="0" max="60" step="0.5" class="form-control" formControlName="yearsExperience" [class.is-invalid]="invalid(form.controls.yearsExperience)" />
+                    <div class="invalid-feedback">Entre 0 et 60.</div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="card mb-4" aria-labelledby="skills-title">
+              <div class="card-body">
+                <h2 id="skills-title" class="h5">Compétences</h2>
+                <p class="small text-secondary">Retirez celles qui sont fausses, ajoutez celles qui manquent : elles servent au calcul de vos scores.</p>
+                <div class="mb-3" role="list">
+                  @for (skill of skills(); track skill.name) {
+                    <span class="badge rounded-pill text-bg-primary me-1 mb-1 chip" role="listitem">
+                      {{ skill.name }}
+                      <button type="button" class="btn-close btn-close-white ms-1" [attr.aria-label]="'Retirer ' + skill.name" (click)="removeSkill(skill.name)"></button>
+                    </span>
+                  } @empty {
+                    <span class="text-secondary small">Aucune compétence détectée : ajoutez les vôtres.</span>
+                  }
+                </div>
+                <div class="input-group">
+                  <label for="new-skill" class="visually-hidden">Ajouter une compétence</label>
+                  <input #skillInput id="new-skill" class="form-control" placeholder="Ajouter une compétence" maxlength="100" (keydown.enter)="$event.preventDefault(); addSkill(skillInput)" />
+                  <button type="button" class="btn btn-outline-primary" (click)="addSkill(skillInput)">Ajouter</button>
+                </div>
+              </div>
+            </section>
+
+            <section class="card mb-4" aria-labelledby="lang-title">
+              <div class="card-body">
+                <h2 id="lang-title" class="h5">Langues</h2>
+                <div class="mb-3">
+                  @for (lang of languages(); track lang) {
+                    <span class="badge rounded-pill text-bg-secondary me-1 mb-1 chip">
+                      {{ lang }}
+                      <button type="button" class="btn-close btn-close-white ms-1" [attr.aria-label]="'Retirer ' + lang" (click)="removeLanguage(lang)"></button>
+                    </span>
+                  } @empty {
+                    <span class="text-secondary small">Aucune langue indiquée.</span>
+                  }
+                </div>
+                <div class="input-group">
+                  <label for="new-lang" class="visually-hidden">Ajouter une langue</label>
+                  <input #langInput id="new-lang" class="form-control" placeholder="Ajouter une langue" maxlength="50" (keydown.enter)="$event.preventDefault(); addLanguage(langInput)" />
+                  <button type="button" class="btn btn-outline-secondary" (click)="addLanguage(langInput)">Ajouter</button>
+                </div>
+              </div>
+            </section>
+
+            <section class="card mb-4" aria-labelledby="exp-title">
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <h2 id="exp-title" class="h5 mb-0">Expériences</h2>
+                  <button type="button" class="btn btn-sm btn-outline-primary" (click)="addExperience()"><i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Ajouter</button>
+                </div>
+                <div formArrayName="experiences">
+                  @for (group of experiences.controls; track group; let i = $index) {
+                    <div class="border rounded p-3 mb-3" [formGroupName]="i">
+                      <div class="row g-2">
+                        <div class="col-md-6">
+                          <label [for]="'exp-title-' + i" class="form-label small">Poste</label>
+                          <input [id]="'exp-title-' + i" class="form-control" formControlName="jobTitle" />
+                        </div>
+                        <div class="col-md-6">
+                          <label [for]="'exp-company-' + i" class="form-label small">Entreprise</label>
+                          <input [id]="'exp-company-' + i" class="form-control" formControlName="companyName" />
+                        </div>
+                        <div class="col-md-4">
+                          <label [for]="'exp-start-' + i" class="form-label small">Début (AAAA-MM)</label>
+                          <input [id]="'exp-start-' + i" class="form-control" formControlName="startDate" placeholder="2021-03" [class.is-invalid]="invalid(group.controls.startDate)" />
+                          <div class="invalid-feedback">Format AAAA ou AAAA-MM.</div>
+                        </div>
+                        <div class="col-md-4">
+                          <label [for]="'exp-end-' + i" class="form-label small">Fin (AAAA-MM)</label>
+                          <input [id]="'exp-end-' + i" class="form-control" formControlName="endDate" placeholder="2023-06" [attr.disabled]="group.controls.current.value ? true : null" [class.is-invalid]="invalid(group.controls.endDate)" />
+                          <div class="invalid-feedback">Format AAAA ou AAAA-MM.</div>
+                        </div>
+                        <div class="col-md-4 d-flex align-items-end">
+                          <div class="form-check mb-2">
+                            <input [id]="'exp-current-' + i" type="checkbox" class="form-check-input" formControlName="current" />
+                            <label [for]="'exp-current-' + i" class="form-check-label">Poste actuel</label>
+                          </div>
+                        </div>
+                        <div class="col-12">
+                          <label [for]="'exp-desc-' + i" class="form-label small">Description</label>
+                          <textarea [id]="'exp-desc-' + i" rows="3" class="form-control" formControlName="description"></textarea>
+                        </div>
+                      </div>
+                      <button type="button" class="btn btn-sm btn-link text-danger px-0 mt-2" (click)="removeExperience(i)"><i class="bi bi-trash me-1" aria-hidden="true"></i>Supprimer cette expérience</button>
+                    </div>
+                  } @empty {
+                    <p class="text-secondary small mb-0">Aucune expérience détectée.</p>
+                  }
+                </div>
+              </div>
+            </section>
+
+            <section class="card mb-4" aria-labelledby="edu-title">
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <h2 id="edu-title" class="h5 mb-0">Formations</h2>
+                  <button type="button" class="btn btn-sm btn-outline-primary" (click)="addEducation()"><i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Ajouter</button>
+                </div>
+                <div formArrayName="educations">
+                  @for (group of educations.controls; track group; let i = $index) {
+                    <div class="border rounded p-3 mb-3" [formGroupName]="i">
+                      <div class="row g-2">
+                        <div class="col-md-5">
+                          <label [for]="'edu-degree-' + i" class="form-label small">Diplôme</label>
+                          <input [id]="'edu-degree-' + i" class="form-control" formControlName="degree" />
+                        </div>
+                        <div class="col-md-5">
+                          <label [for]="'edu-school-' + i" class="form-label small">Établissement</label>
+                          <input [id]="'edu-school-' + i" class="form-control" formControlName="institution" />
+                        </div>
+                        <div class="col-6 col-md-1">
+                          <label [for]="'edu-start-' + i" class="form-label small">Début</label>
+                          <input [id]="'edu-start-' + i" type="number" class="form-control" formControlName="startYear" [class.is-invalid]="invalid(group.controls.startYear)" />
+                        </div>
+                        <div class="col-6 col-md-1">
+                          <label [for]="'edu-end-' + i" class="form-label small">Fin</label>
+                          <input [id]="'edu-end-' + i" type="number" class="form-control" formControlName="endYear" [class.is-invalid]="invalid(group.controls.endYear)" />
+                        </div>
+                      </div>
+                      <button type="button" class="btn btn-sm btn-link text-danger px-0 mt-2" (click)="removeEducation(i)"><i class="bi bi-trash me-1" aria-hidden="true"></i>Supprimer cette formation</button>
+                    </div>
+                  } @empty {
+                    <p class="text-secondary small mb-0">Aucune formation détectée.</p>
+                  }
+                </div>
+              </div>
+            </section>
+
+            @for (entry of serverFieldErrors() | keyvalue; track entry.key) {
+              <div class="alert alert-danger py-2" role="alert"><strong>{{ entry.key }}</strong> : {{ entry.value }}</div>
+            }
+
+            <div class="d-flex flex-wrap gap-2 sticky-actions bg-body border-top py-3">
+              <button type="submit" class="btn btn-primary" [disabled]="saving()">
+                @if (saving()) {
+                  <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>
+                }
+                <i class="bi bi-patch-check me-1" aria-hidden="true"></i>Enregistrer et valider mon CV
+              </button>
+              <button type="button" class="btn btn-outline-secondary" [disabled]="saving()" (click)="save(false)">Enregistrer sans valider</button>
+              @if (!c.confirmed && form.pristine) {
+                <button type="button" class="btn btn-outline-success" [disabled]="saving()" (click)="confirmOnly()">Tout est correct, valider</button>
+              }
+            </div>
+          </form>
+        }
+      }
+    }
+  }
+</div>

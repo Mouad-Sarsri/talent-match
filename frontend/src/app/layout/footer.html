@@ -1,0 +1,41 @@
+<footer class="tm-footer mt-auto">
+  <div class="container py-5">
+    <div class="row g-4">
+      <div class="col-lg-5">
+        <a class="tm-logo mb-3" routerLink="/" aria-label="TalentMatch, accueil">
+          <span class="tm-logo-mark" aria-hidden="true">T</span>
+          <span>Talent<span class="tm-logo-accent">Match</span></span>
+        </a>
+        <p class="tm-footer-text mb-0">
+          Mise en relation de candidats et de recruteurs. Chaque candidature reçoit un score de
+          compatibilité expliqué : compétences communes, compétences manquantes, expérience demandée.
+        </p>
+      </div>
+      <div class="col-6 col-lg-2 offset-lg-1">
+        <h2 class="tm-footer-title">Candidats</h2>
+        <ul class="list-unstyled mb-0">
+          <li><a routerLink="/offres">Parcourir les offres</a></li>
+          <li><a routerLink="/candidat/cv">Mon CV</a></li>
+          <li><a routerLink="/candidat/recommandations">Recommandations</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h2 class="tm-footer-title">Recruteurs</h2>
+        <ul class="list-unstyled mb-0">
+          <li><a routerLink="/recruteur/offres/nouvelle">Publier une offre</a></li>
+          <li><a routerLink="/recruteur/entreprise">Mon entreprise</a></li>
+          <li><a routerLink="/candidat/devenir-recruteur">Devenir recruteur</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h2 class="tm-footer-title">TalentMatch</h2>
+        <ul class="list-unstyled mb-0">
+          <li><a routerLink="/">Accueil</a></li>
+          <li><a routerLink="/offres">Offres</a></li>
+        </ul>
+      </div>
+    </div>
+    <hr class="tm-footer-rule" />
+    <p class="tm-footer-text small mb-0">© {{ year }} TalentMatch. Projet de fin d'études.</p>
+  </div>
+</footer>

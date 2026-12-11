@@ -1,0 +1,150 @@
+<div class="dash-page">
+  <app-page-header [title]="id() ? 'Modifier l\'offre' : 'Publier une offre'" subtitle="Plus l'offre est précise, plus le score de chaque candidat est pertinent." />
+
+  @if (loading()) {
+    <app-loading />
+  } @else {
+    <form [formGroup]="form" (ngSubmit)="save()" novalidate>
+     <div class="row g-4">
+      <div class="col-lg-8">
+      <section class="card mb-4"><div class="card-body p-4">
+        <h2 class="h5 mb-3">Informations sur l'offre</h2>
+        <div class="mb-3">
+          <label for="o-title" class="form-label">Intitulé *</label>
+          <input id="o-title" class="form-control" formControlName="title" [class.is-invalid]="form.controls.title.invalid && form.controls.title.touched" />
+          <div class="invalid-feedback">L'intitulé est obligatoire (200 caractères maximum).</div>
+        </div>
+        <div class="mb-3">
+          <label for="o-desc" class="form-label">Description *</label>
+          <textarea id="o-desc" rows="8" class="form-control" formControlName="description" [class.is-invalid]="form.controls.description.invalid && form.controls.description.touched"></textarea>
+          <div class="invalid-feedback">La description est obligatoire.</div>
+        </div>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label for="o-location" class="form-label">Ville</label>
+            <input id="o-location" class="form-control" formControlName="location" />
+          </div>
+          <div class="col-md-6">
+            <label for="o-contract" class="form-label">Contrat *</label>
+            <select id="o-contract" class="form-select" formControlName="contractType">
+              @for (type of contractTypes; track type) {
+                <option [value]="type">{{ type | label: 'contract' }}</option>
+              }
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label for="o-smin" class="form-label">Salaire min. (MAD)</label>
+            <input id="o-smin" type="number" min="0" class="form-control" formControlName="salaryMin" />
+          </div>
+          <div class="col-md-4">
+            <label for="o-smax" class="form-label">Salaire max. (MAD)</label>
+            <input id="o-smax" type="number" min="0" class="form-control" formControlName="salaryMax" [class.is-invalid]="form.hasError('salaryRange')" />
+            <div class="invalid-feedback">Le maximum doit être supérieur ou égal au minimum.</div>
+          </div>
+          <div class="col-md-4">
+            <label for="o-years" class="form-label">Expérience min. (années)</label>
+            <input id="o-years" type="number" min="0" max="60" class="form-control" formControlName="minYearsExperience" />
+          </div>
+        </div>
+      </div></section>
+
+      <section class="card mb-4"><div class="card-body p-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+          <h2 class="h5 mb-0">Compétences</h2>
+          <button type="button" class="btn btn-sm btn-outline-primary" [disabled]="suggesting()" (click)="suggest()">
+            @if (suggesting()) {
+              <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>
+            } @else {
+              <i class="bi bi-magic me-1" aria-hidden="true"></i>
+            }
+            Suggérer depuis la description
+          </button>
+        </div>
+        <p class="small text-secondary">Cliquez sur une compétence pour la faire passer d'obligatoire à appréciée.</p>
+        <div class="mb-3">
+          @for (s of skills(); track s.name) {
+            <span class="badge rounded-pill me-1 mb-1 chip" [class.text-bg-dark]="s.mandatory" [class.text-bg-light]="!s.mandatory" [class.border]="!s.mandatory">
+              <button type="button" class="btn btn-link btn-sm p-0 text-reset text-decoration-none" (click)="toggleMandatory(s.name)" [attr.aria-label]="s.name + (s.mandatory ? ' : obligatoire, cliquer pour la rendre appréciée' : ' : appréciée, cliquer pour la rendre obligatoire')">
+                {{ s.name }} · {{ s.mandatory ? 'obligatoire' : 'appréciée' }}
+              </button>
+              <button type="button" class="btn-close ms-1" [class.btn-close-white]="s.mandatory" [attr.aria-label]="'Retirer ' + s.name" (click)="removeSkill(s.name)"></button>
+            </span>
+          } @empty {
+            <span class="text-secondary small">Aucune compétence : ajoutez-en pour un classement plus précis.</span>
+          }
+        </div>
+        @if (suggestions().length) {
+          <div class="alert alert-info py-2">
+            <p class="mb-1 small fw-semibold">Suggestions (cliquez pour ajouter)</p>
+            @for (s of suggestions(); track s.name) {
+              <button type="button" class="btn btn-sm btn-outline-primary me-1 mb-1" (click)="acceptSuggestion(s)"><i class="bi bi-plus" aria-hidden="true"></i>{{ s.name }}</button>
+            }
+          </div>
+        }
+        <div class="input-group">
+          <label for="o-skill" class="visually-hidden">Ajouter une compétence</label>
+          <input #skillInput id="o-skill" class="form-control" placeholder="Ajouter une compétence" maxlength="100" (keydown.enter)="$event.preventDefault(); addSkill(skillInput, true)" />
+          <button type="button" class="btn btn-outline-dark" (click)="addSkill(skillInput, true)">Obligatoire</button>
+          <button type="button" class="btn btn-outline-secondary" (click)="addSkill(skillInput, false)">Appréciée</button>
+        </div>
+      </div></section>
+
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary btn-lg" [disabled]="saving()">
+          @if (saving()) {
+            <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>
+          }
+          {{ id() ? 'Enregistrer' : 'Publier l\'offre' }}
+        </button>
+        <a routerLink="/recruteur/tableau-de-bord" class="btn btn-outline-secondary btn-lg">Annuler</a>
+      </div>
+      </div>
+
+      <aside class="col-lg-4" aria-label="Aide et aperçu">
+        <div class="aside-sticky">
+          <div class="card mb-3"><div class="card-body p-4">
+            <span class="tm-eyebrow mb-3">Aperçu</span>
+            <div class="preview-card">
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <span class="tm-icon-tile" aria-hidden="true"><i class="bi bi-building"></i></span>
+                <div class="min-w-0">
+                  <p class="fw-bold mb-0 text-truncate">{{ preview().title || 'Intitulé de l\'offre' }}</p>
+                  <p class="tm-muted small mb-0">Votre entreprise</p>
+                </div>
+              </div>
+              <div class="d-flex flex-wrap gap-1 mb-2">
+                <span class="tm-chip tm-chip-green">{{ preview().contractType | label: 'contract' }}</span>
+                @if (preview().minYears !== null) {
+                  <span class="tm-chip tm-chip-gray">{{ preview().minYears }} an(s) d'expérience</span>
+                }
+                @for (s of skills().slice(0, 3); track s.name) {
+                  <span class="tm-chip tm-chip-blue">{{ s.name }}</span>
+                }
+              </div>
+              <p class="small tm-muted mb-0">
+                @if (preview().salaryMin !== null || preview().salaryMax !== null) {
+                  <strong class="text-body">{{ preview().salaryMin | currency: 'MAD' : 'symbol-narrow' : '1.0-0' }}
+                  @if (preview().salaryMax !== null) { – {{ preview().salaryMax | currency: 'MAD' : 'symbol-narrow' : '1.0-0' }} }</strong>
+                } @else {
+                  Salaire non précisé
+                }
+                @if (preview().location) { · {{ preview().location }} }
+              </p>
+            </div>
+          </div></div>
+
+          <div class="card tips-card"><div class="card-body p-4">
+            <h2 class="h6 mb-3"><i class="bi bi-lightbulb me-1" aria-hidden="true"></i>Conseils</h2>
+            <ul class="small ps-3 mb-0 tips">
+              <li>Décrivez les missions et l'environnement technique : les compétences sont suggérées depuis le texte.</li>
+              <li>Marquez comme « obligatoires » uniquement les compétences indispensables : elles pèsent dans le score.</li>
+              <li>Indiquer un salaire augmente l'intérêt des candidats.</li>
+            </ul>
+            <p class="small tm-muted mt-3 mb-0">Description : {{ preview().descriptionLength }} caractère(s).</p>
+          </div></div>
+        </div>
+      </aside>
+     </div>
+    </form>
+  }
+</div>

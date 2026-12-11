@@ -1,0 +1,314 @@
+<!-- ============ Hero ============ -->
+<section class="hero">
+  <div class="container position-relative">
+    <div class="row align-items-center gy-5 gx-4 gx-lg-5">
+      <div class="col-lg-7">
+        @if (!loading() && total() > 0) {
+          <p class="hero-kicker">{{ total() }} offre(s) ouverte(s) en ce moment</p>
+        } @else {
+          <p class="hero-kicker">Matching candidat–offre par IA</p>
+        }
+        <h1 class="hero-title">
+          Trouvez l'offre qui <span class="hero-mark">vous correspond</span> vraiment
+        </h1>
+        <p class="hero-sub">
+          TalentMatch compare votre CV aux offres et vous dit pourquoi : compétences communes, compétences
+          manquantes, expérience demandée. Côté recruteur, les candidatures arrivent classées par pertinence.
+        </p>
+
+        <form class="search-bar" [formGroup]="searchForm" (ngSubmit)="search()" role="search">
+          <label class="search-field">
+            <i class="bi bi-search" aria-hidden="true"></i>
+            <span class="visually-hidden">Métier ou compétence</span>
+            <input type="search" formControlName="keyword" placeholder="Mot-clé…" />
+          </label>
+          <label class="search-field">
+            <i class="bi bi-geo-alt" aria-hidden="true"></i>
+            <span class="visually-hidden">Ville</span>
+            <input type="search" formControlName="location" placeholder="Ville" />
+          </label>
+          <label class="search-field">
+            <i class="bi bi-briefcase" aria-hidden="true"></i>
+            <span class="visually-hidden">Type de contrat</span>
+            <select formControlName="contractType">
+              <option value="">Contrat</option>
+              @for (type of contractTypes; track type) {
+                <option [value]="type">{{ type | label: 'contract' }}</option>
+              }
+            </select>
+          </label>
+          <button type="submit" class="btn btn-primary search-submit"><i class="bi bi-search me-2" aria-hidden="true"></i>Rechercher</button>
+        </form>
+
+        @if (popularSkills().length) {
+          <p class="popular">
+            <strong>Recherches populaires :</strong>
+            @for (skill of popularSkills(); track skill; let last = $last) {
+              <button type="button" class="popular-link" (click)="searchSkill(skill)">{{ skill }}</button>@if (!last) {<span>, </span>}
+            }
+          </p>
+        }
+
+        @if (!auth.authenticated()) {
+          <p class="mt-4 mb-0 d-flex flex-wrap gap-2">
+            <button type="button" class="btn btn-primary" (click)="register()">Créer mon compte</button>
+            <button type="button" class="btn btn-soft" (click)="login()">J'ai déjà un compte</button>
+          </p>
+        } @else if (dashboardLink(); as link) {
+          <p class="mt-4 mb-0"><a class="btn btn-primary" [routerLink]="link"><i class="bi bi-speedometer2 me-1" aria-hidden="true"></i>Accéder à mon espace</a></p>
+        }
+      </div>
+
+      <!-- Illustration : exemple de score (les valeurs sont fictives, c'est indiqué). -->
+      <div class="col-lg-5 d-none d-lg-block">
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-yellow"></div>
+          <div class="hero-frame">
+            <div class="match-card">
+              <div class="match-head">
+                <span class="match-ring"><strong>86</strong><small>/100</small></span>
+                <div>
+                  <p class="match-title">Score de compatibilité</p>
+                  <p class="match-example">Exemple d'illustration</p>
+                </div>
+              </div>
+              <ul class="match-bars">
+                <li><span>Similarité sémantique <em>60 %</em></span><i style="--w: 88%"></i></li>
+                <li><span>Compétences <em>30 %</em></span><i style="--w: 80%"></i></li>
+                <li><span>Expérience <em>10 %</em></span><i style="--w: 70%"></i></li>
+              </ul>
+              <div class="d-flex flex-wrap gap-2">
+                <span class="tm-chip tm-chip-green"><i class="bi bi-check2 me-1"></i>Java</span>
+                <span class="tm-chip tm-chip-green"><i class="bi bi-check2 me-1"></i>Spring</span>
+                <span class="tm-chip tm-chip-orange"><i class="bi bi-dash me-1"></i>Docker manquant</span>
+              </div>
+            </div>
+            <div class="match-float"><i class="bi bi-stars"></i> Classé selon votre CV</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Types de contrat ============ -->
+@if (!loading() && total() > 0) {
+  <section class="tm-section tm-section-white" aria-labelledby="contracts-title">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="tm-eyebrow mb-3">Catégories</span>
+        <h2 id="contracts-title" class="tm-section-title">Parcourir par type de contrat</h2>
+        <p class="tm-section-sub">CDI, stage, alternance, freelance : choisissez le format qui vous convient.</p>
+      </div>
+      <div class="row g-3 row-cols-1 row-cols-sm-2 row-cols-lg-5">
+        @for (type of contractTypes; track type) {
+          <div class="col">
+            <a [routerLink]="['/offres']" [queryParams]="{ contractType: type }" class="card tm-hover-card h-100 text-decoration-none category-card">
+              <div class="card-body d-flex align-items-center gap-3 p-3">
+                <span class="tm-icon-tile"><i class="bi bi-{{ contractIcons[type] }}" aria-hidden="true"></i></span>
+                <div class="min-w-0">
+                  <h3 class="h6 mb-1">{{ type | label: 'contract' }}</h3>
+                  <p class="tm-muted small fw-semibold mb-0">{{ contractCounts()[type] ?? 0 }} offre(s)</p>
+                </div>
+              </div>
+            </a>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+}
+
+<!-- ============ Pourquoi TalentMatch ============ -->
+<section class="tm-section tm-section-white pt-0" aria-labelledby="why-title">
+  <div class="container">
+    <div class="row align-items-center gy-5 gx-4 gx-lg-5">
+      <div class="col-lg-6">
+        <div class="why-panel">
+          <i class="bi bi-bullseye why-icon" aria-hidden="true"></i>
+          <h3 class="h4 mb-2">Relier les talents aux bonnes opportunités</h3>
+          <p class="why-text mb-4">Un score sur 100 pour chaque candidature, découpé en trois critères lisibles.</p>
+          <div class="row g-2">
+            <div class="col-6"><div class="why-stat"><strong>60 %</strong><span>Similarité sémantique</span></div></div>
+            <div class="col-6"><div class="why-stat"><strong>30 %</strong><span>Compétences</span></div></div>
+            <div class="col-6"><div class="why-stat"><strong>10 %</strong><span>Expérience</span></div></div>
+            <div class="col-6"><div class="why-stat"><strong>0–100</strong><span>Score par candidature</span></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <span class="tm-eyebrow mb-3">Pourquoi TalentMatch</span>
+        <h2 id="why-title" class="tm-section-title mb-3">Une façon plus intelligente de trouver <span class="text-primary">le bon poste</span></h2>
+        <p class="tm-muted mb-4">
+          Les candidats voient où ils se situent avant de postuler ; les recruteurs lisent les candidatures
+          classées, avec ce qui manque à chacune.
+        </p>
+        <ul class="check-list">
+          @for (benefit of benefits; track benefit.title) {
+            <li>
+              <i class="bi bi-check-circle" aria-hidden="true"></i>
+              <span><strong>{{ benefit.title }}.</strong> {{ benefit.text }}</span>
+            </li>
+          }
+        </ul>
+        <a routerLink="/offres" class="btn btn-primary mt-3">Trouver mon offre</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Chiffres ============ -->
+@if (!loading() && total() > 0) {
+  <section class="stats-band" aria-label="Chiffres clés">
+    <div class="container">
+      <div class="row g-3 row-cols-1 row-cols-sm-2 row-cols-lg-4">
+        <div class="col"><div class="card stat-card"><div class="card-body d-flex align-items-center gap-3 p-3"><span class="tm-icon-circle"><i class="bi bi-briefcase" aria-hidden="true"></i></span><div><strong>{{ total() }}</strong><span>Offres ouvertes</span></div></div></div></div>
+        <div class="col"><div class="card stat-card"><div class="card-body d-flex align-items-center gap-3 p-3"><span class="tm-icon-circle"><i class="bi bi-buildings" aria-hidden="true"></i></span><div><strong>{{ companyCount() }}</strong><span>Entreprises</span></div></div></div></div>
+        <div class="col"><div class="card stat-card"><div class="card-body d-flex align-items-center gap-3 p-3"><span class="tm-icon-circle"><i class="bi bi-lightning-charge" aria-hidden="true"></i></span><div><strong>{{ skillCount() }}</strong><span>Compétences recherchées</span></div></div></div></div>
+        <div class="col"><div class="card stat-card"><div class="card-body d-flex align-items-center gap-3 p-3"><span class="tm-icon-circle"><i class="bi bi-calendar-check" aria-hidden="true"></i></span><div><strong>{{ recentCount() }}</strong><span>Nouvelles cette semaine</span></div></div></div></div>
+      </div>
+    </div>
+  </section>
+}
+
+<!-- ============ Offres récentes ============ -->
+<section class="tm-section tm-section-soft" aria-labelledby="latest-title">
+  <div class="container">
+    <div class="text-center mb-4">
+      <span class="tm-eyebrow mb-3">Offres récentes</span>
+      <h2 id="latest-title" class="tm-section-title">Trouvez le poste de vos rêves</h2>
+      <p class="tm-section-sub">Les dernières offres publiées par les entreprises qui recrutent.</p>
+    </div>
+
+    @if (loading()) {
+      <app-loading />
+    } @else if (sample().length) {
+      <div class="d-flex flex-wrap justify-content-center gap-2 mb-4" role="group" aria-label="Filtrer par contrat">
+        <button type="button" class="filter-pill" [class.active]="activeFilter() === ''" (click)="setFilter('')">Toutes</button>
+        @for (type of contractTypes; track type) {
+          @if (contractCounts()[type]) {
+            <button type="button" class="filter-pill" [class.active]="activeFilter() === type" (click)="setFilter(type)">{{ type | label: 'contract' }}</button>
+          }
+        }
+      </div>
+      @if (featured().length) {
+        <div class="row g-4">
+          @for (offer of featured(); track offer.id) {
+            <div class="col-md-6 col-lg-4"><app-offer-card [offer]="offer" /></div>
+          }
+        </div>
+      } @else {
+        <p class="text-center tm-muted mb-0">Aucune offre récente de ce type.</p>
+      }
+      <p class="text-center mt-5 mb-0">
+        <a routerLink="/offres" class="btn btn-primary">Voir toutes les offres ({{ total() }})<i class="bi bi-arrow-right ms-2" aria-hidden="true"></i></a>
+      </p>
+    } @else {
+      <p class="text-center tm-muted mb-0">Aucune offre publiée pour le moment.</p>
+    }
+  </div>
+</section>
+
+<!-- ============ Comment ça marche ============ -->
+<section class="tm-section tm-section-white" aria-labelledby="how-title">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="tm-eyebrow mb-3">Processus</span>
+      <h2 id="how-title" class="tm-section-title">Comment ça marche</h2>
+      <p class="tm-section-sub">De votre CV à une candidature expliquée, en quatre étapes.</p>
+    </div>
+    <div class="row g-3">
+      @for (step of steps; track step.title; let i = $index) {
+        <div class="col-md-6 col-lg-3">
+          <div class="card step-card h-100">
+            <div class="card-body p-4">
+              <span class="step-number" aria-hidden="true">0{{ i + 1 }}</span>
+              <span class="tm-icon-circle mb-3"><i class="bi bi-{{ step.icon }}" aria-hidden="true"></i></span>
+              <h3 class="h6 mb-2">{{ step.title }}</h3>
+              <p class="small tm-muted mb-0">{{ step.text }}</p>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ============ Entreprises qui recrutent ============ -->
+@if (companies().length) {
+  <section class="tm-section tm-section-white pt-0" aria-labelledby="companies-title">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="tm-eyebrow mb-3">Employeurs</span>
+        <h2 id="companies-title" class="tm-section-title">Entreprises qui recrutent</h2>
+        <p class="tm-section-sub">Celles qui ont le plus d'offres ouvertes en ce moment.</p>
+      </div>
+      <div class="row g-3 row-cols-1 row-cols-sm-2 row-cols-lg-4">
+        @for (company of companies(); track company.id) {
+          <div class="col">
+            <div class="card h-100 company-card">
+              <div class="card-body d-flex align-items-center gap-3 p-3">
+                <span class="tm-avatar" [style.--hue]="hueOf(company.name)" aria-hidden="true">{{ initials(company.name) }}</span>
+                <div class="min-w-0">
+                  <h3 class="h6 mb-1 text-truncate" [title]="company.name">{{ company.name }}</h3>
+                  <p class="company-open small fw-semibold mb-1"><i class="bi bi-briefcase me-1" aria-hidden="true"></i>{{ company.openOffers }} offre(s) ouverte(s)</p>
+                  @if (company.location) {
+                    <p class="tm-muted small mb-0 text-truncate"><i class="bi bi-geo-alt me-1" aria-hidden="true"></i>{{ company.location }}</p>
+                  }
+                </div>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+}
+
+<!-- ============ Offres par ville ============ -->
+@if (cities().length) {
+  <section class="tm-section tm-section-soft" aria-labelledby="cities-title">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="tm-eyebrow mb-3">Localisation</span>
+        <h2 id="cities-title" class="tm-section-title">Offres par ville</h2>
+        <p class="tm-section-sub">Là où se trouvent les offres publiées en ce moment.</p>
+      </div>
+      <div class="row g-3">
+        @for (city of cities(); track city.name; let i = $index) {
+          <div class="col-sm-6" [class]="cityCols[i]">
+            <a [routerLink]="['/offres']" [queryParams]="{ location: city.name }" class="city-card text-decoration-none">
+              <span class="city-visual" [style.--hue]="city.hue" aria-hidden="true"><i class="bi bi-geo-alt-fill"></i></span>
+              <h3 class="h6 mt-3 mb-1">{{ city.name }}</h3>
+              <p class="tm-muted small mb-0">
+                <i class="bi bi-briefcase me-1" aria-hidden="true"></i>{{ city.offers }} offre(s)&ngsp;
+                <i class="bi bi-buildings ms-2 me-1" aria-hidden="true"></i>{{ city.companies }} entreprise(s)
+              </p>
+            </a>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+}
+
+<!-- ============ Appel à l'action ============ -->
+<section class="tm-section pt-5 pb-5" aria-labelledby="cta-title">
+  <div class="container">
+    <div class="cta-card text-center">
+      <h2 id="cta-title" class="text-white mb-2">Prêt à passer à l'étape suivante ?</h2>
+      <p class="cta-text mx-auto mb-4">Que vous cherchiez un poste ou un talent, TalentMatch vous fait gagner du temps.</p>
+      <div class="d-flex flex-wrap gap-2 justify-content-center">
+        <a routerLink="/offres" class="btn btn-white btn-lg">Parcourir les offres</a>
+        @if (auth.role() === 'CANDIDATE') {
+          <a routerLink="/candidat/devenir-recruteur" class="btn btn-outline-light btn-lg">Devenir recruteur</a>
+        } @else if (!auth.authenticated()) {
+          <button type="button" class="btn btn-outline-light btn-lg" (click)="register()">Créer un compte</button>
+        }
+      </div>
+      @if (!auth.authenticated()) {
+        <p class="cta-note mt-3 mb-0">Après l'inscription, demandez un compte recruteur depuis votre espace pour publier des offres.</p>
+      }
+    </div>
+  </div>
+</section>

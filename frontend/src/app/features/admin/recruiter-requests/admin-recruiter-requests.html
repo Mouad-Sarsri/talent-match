@@ -1,0 +1,62 @@
+<div class="dash-page">
+  <app-page-header title="Demandes de compte recruteur" subtitle="Approuver donne le rôle recruteur ; l'utilisateur doit se reconnecter." />
+
+  <ul class="nav nav-pills mb-4" aria-label="Filtrer par statut">
+    <li class="nav-item"><button type="button" class="nav-link" [class.active]="status() === ''" (click)="setStatus('')">Toutes</button></li>
+    @for (s of statuses; track s) {
+      <li class="nav-item"><button type="button" class="nav-link" [class.active]="status() === s" (click)="setStatus(s)">{{ s | label: 'request' }}</button></li>
+    }
+  </ul>
+
+  @if (loading()) {
+    <app-loading />
+  } @else if (error(); as err) {
+    <div class="alert alert-danger" role="alert">{{ err.detail }}</div>
+  } @else if (result(); as page) {
+    @if (page.items.length === 0) {
+      <app-empty-state icon="person-check" title="Aucune demande" />
+    } @else {
+      @for (r of page.items; track r.id) {
+        <article class="card mb-3">
+          <div class="card-body">
+            <div class="d-flex flex-wrap justify-content-between gap-2">
+              <div>
+                <h2 class="h5 mb-1">{{ r.companyName }} <small class="text-secondary">· {{ r.jobTitle }}</small></h2>
+                <p class="mb-1 small">{{ r.email }} · demandée le {{ r.createdAt | date: 'dd/MM/yyyy' }}</p>
+                @if (r.companyWebsite) {
+                  <a [href]="r.companyWebsite" target="_blank" rel="noopener noreferrer" class="small">{{ r.companyWebsite }}</a>
+                }
+                @if (r.reviewNote) {
+                  <p class="small text-secondary mt-2 mb-0">Motif : {{ r.reviewNote }}</p>
+                }
+              </div>
+              <div class="text-md-end">
+                <span class="badge" [class.text-bg-warning]="r.status === 'PENDING'" [class.text-bg-success]="r.status === 'APPROVED'" [class.text-bg-danger]="r.status === 'REJECTED'">{{ r.status | label: 'request' }}</span>
+                @if (r.status === 'PENDING') {
+                  <div class="mt-2 d-flex gap-2 justify-content-md-end">
+                    <button type="button" class="btn btn-sm btn-success" [disabled]="busy()" (click)="approve(r)">Approuver</button>
+                    <button type="button" class="btn btn-sm btn-outline-danger" [disabled]="busy()" (click)="openReject(r)">Refuser</button>
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+        </article>
+      }
+      <app-pagination [page]="page.page" [totalPages]="page.totalPages" (pageChange)="goToPage($event)" />
+    }
+  }
+
+  <app-confirm-modal
+    [open]="toReject() !== null"
+    title="Refuser cette demande ?"
+    confirmLabel="Refuser"
+    [danger]="true"
+    [busy]="busy()"
+    (confirmed)="confirmReject()"
+    (cancelled)="toReject.set(null)"
+  >
+    <label for="reject-reason" class="form-label">Motif (facultatif, visible par le demandeur)</label>
+    <textarea id="reject-reason" rows="3" maxlength="500" class="form-control" [(ngModel)]="rejectReason"></textarea>
+  </app-confirm-modal>
+</div>

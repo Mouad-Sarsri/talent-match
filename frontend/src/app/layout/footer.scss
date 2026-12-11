@@ -1,0 +1,66 @@
+.tm-footer {
+  position: relative;
+  overflow: hidden;
+  background: var(--tm-bg);
+  color: var(--tm-muted);
+
+  // Grand disque décoratif, comme dans la maquette.
+  &::before {
+    content: '';
+    position: absolute;
+    top: -6rem;
+    left: 24%;
+    width: 11rem;
+    height: 11rem;
+    border-radius: 50%;
+    background: rgba(61, 100, 244, 0.08);
+    pointer-events: none;
+  }
+}
+
+.tm-footer-text {
+  color: var(--tm-muted);
+  font-size: 0.9rem;
+  max-width: 28rem;
+}
+
+.tm-footer-title {
+  position: relative;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--tm-ink);
+  margin-bottom: 1.5rem;
+
+  // Petit double trait sous le titre de colonne.
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -0.55rem;
+    width: 1.5rem;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--tm-primary);
+    box-shadow: 1.9rem 0 0 -0px rgba(61, 100, 244, 0.45);
+  }
+}
+
+.tm-footer li {
+  margin-bottom: 0.6rem;
+}
+
+.tm-footer a:not(.tm-logo) {
+  color: var(--tm-muted);
+  font-size: 0.9rem;
+  text-decoration: none;
+
+  &:hover {
+    color: var(--tm-primary);
+  }
+}
+
+.tm-footer-rule {
+  border-color: var(--tm-border);
+  opacity: 1;
+  margin: 2rem 0 1.25rem;
+}

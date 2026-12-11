@@ -1,0 +1,36 @@
+<div class="dash-page" style="max-width: 760px">
+  <app-page-header [title]="companyId() ? 'Mon entreprise' : 'Créer mon entreprise'" subtitle="Ces informations sont visibles sur vos offres." />
+
+  @if (loading()) {
+    <app-loading />
+  } @else {
+    <form class="card card-body" [formGroup]="form" (ngSubmit)="save()" novalidate>
+      <div class="mb-3">
+        <label for="c-name" class="form-label">Nom *</label>
+        <input id="c-name" class="form-control" formControlName="name" [class.is-invalid]="form.controls.name.invalid && form.controls.name.touched" />
+        <div class="invalid-feedback">Le nom est obligatoire (150 caractères maximum).</div>
+      </div>
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <label for="c-sector" class="form-label">Secteur</label>
+          <input id="c-sector" class="form-control" formControlName="sector" />
+        </div>
+        <div class="col-md-6">
+          <label for="c-site" class="form-label">Site web</label>
+          <input id="c-site" type="url" class="form-control" formControlName="website" placeholder="https://" [class.is-invalid]="form.controls.website.invalid" />
+          <div class="invalid-feedback">L'adresse doit commencer par http:// ou https://.</div>
+        </div>
+      </div>
+      <div class="mb-3">
+        <label for="c-desc" class="form-label">Description</label>
+        <textarea id="c-desc" rows="5" class="form-control" formControlName="description"></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary align-self-start" [disabled]="saving()">
+        @if (saving()) {
+          <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>
+        }
+        Enregistrer
+      </button>
+    </form>
+  }
+</div>

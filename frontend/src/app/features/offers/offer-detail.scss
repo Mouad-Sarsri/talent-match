@@ -1,0 +1,106 @@
+.description {
+  white-space: pre-line;
+}
+
+.skill-chip {
+  padding: 0.35rem 0.8rem;
+  font-size: 0.82rem;
+}
+
+.detail-head {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+  background: #fff;
+  border: 1px solid var(--tm-border);
+  border-radius: var(--tm-radius);
+  box-shadow: var(--tm-shadow);
+}
+
+.detail-mark {
+  flex: 0 0 auto;
+  width: 4.5rem;
+  height: 4.5rem;
+  font-size: 1.4rem;
+}
+
+.detail-title {
+  font-size: clamp(1.3rem, 2.6vw, 1.75rem);
+  font-weight: 800;
+  margin: 0 0 0.15rem;
+}
+
+.detail-company {
+  margin: 0 0 0.6rem;
+  color: var(--tm-primary);
+  font-weight: 600;
+}
+
+.detail-card {
+  padding: 1.25rem 1.4rem;
+  margin-bottom: 1.25rem;
+  background: #fff;
+  border: 1px solid var(--tm-border);
+  border-radius: var(--tm-radius);
+  box-shadow: var(--tm-shadow);
+
+  h2 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin: 0 0 0.9rem;
+    padding-bottom: 0.7rem;
+    border-bottom: 1px solid var(--tm-border);
+  }
+
+  &.side {
+    position: sticky;
+    top: 5.5rem;
+  }
+}
+
+.overview {
+  list-style: none;
+  margin: 0 0 1.1rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+  }
+
+  i {
+    color: var(--tm-primary);
+    font-size: 1.15rem;
+    line-height: 1.3;
+  }
+
+  span {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--tm-muted);
+  }
+
+  strong {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--tm-ink);
+  }
+}
+
+.apply-zone {
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--tm-border);
+}
+
+@media (max-width: 575.98px) {
+  .detail-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

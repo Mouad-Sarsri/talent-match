@@ -1,0 +1,9 @@
+# secrets et fichiers locaux : ne jamais versionner
+.env
+.env.*
+!.env.example
+.idea/
+*.iml
+**/target/
+**/node_modules/
+**/uploads/

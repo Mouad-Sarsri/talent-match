@@ -1,0 +1,34 @@
+.tm-navbar {
+  background: #fff;
+  border-bottom: 0;
+  border-top: 3px solid var(--tm-ink);
+  box-shadow: 0 4px 20px rgba(11, 31, 77, 0.06);
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.tm-navbar .nav-link {
+  position: relative;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--tm-ink);
+  padding: 0.5rem 0.85rem;
+
+  &:hover {
+    color: var(--tm-primary);
+  }
+
+  &.active {
+    color: var(--tm-primary);
+  }
+}
+
+.user-name {
+  max-width: 12rem;
+}
+
+// Le menu déroulant est piloté par un signal, pas par le JavaScript de Bootstrap.
+.dropdown-menu.show {
+  display: block;
+  position: absolute;
+}

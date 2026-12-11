@@ -1,0 +1,39 @@
+<div class="dash-page">
+  <app-page-header title="Mes candidatures" subtitle="Suivez l'avancement de vos candidatures et comprenez vos scores." />
+
+  @if (loading()) {
+    <app-loading />
+  } @else if (error(); as err) {
+    <div class="alert alert-danger" role="alert">{{ err.detail }}</div>
+  } @else if (items().length === 0) {
+    <app-empty-state icon="send" title="Aucune candidature" message="Parcourez les offres et postulez avec votre CV.">
+      <a routerLink="/offres" class="btn btn-primary">Voir les offres</a>
+    </app-empty-state>
+  } @else {
+    @for (a of items(); track a.id) {
+      <article class="card mb-3">
+        <div class="card-body">
+          <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+            <div>
+              <h2 class="h5 mb-1"><a [routerLink]="['/offres', a.offerId]">{{ a.offerTitle || 'Offre' }}</a></h2>
+              <p class="text-secondary mb-0 small">{{ a.companyName }} · postulé le {{ a.appliedAt | date: 'dd/MM/yyyy' }}</p>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <app-status-badge [status]="a.status" />
+              <app-score-badge [score]="a.matchingScore" />
+            </div>
+          </div>
+          @if (a.scoreDetails) {
+            <button type="button" class="btn btn-link px-0 mt-2" [attr.aria-expanded]="expanded() === a.id" (click)="toggle(a.id)">
+              {{ expanded() === a.id ? 'Masquer' : 'Comprendre mon score' }}
+            </button>
+            @if (expanded() === a.id) {
+              <hr />
+              <app-score-details [details]="a.scoreDetails" />
+            }
+          }
+        </div>
+      </article>
+    }
+  }
+</div>

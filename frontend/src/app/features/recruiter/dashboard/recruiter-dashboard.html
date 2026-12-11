@@ -1,0 +1,75 @@
+<div class="dash-page">
+  <app-page-header title="Tableau de bord recruteur" subtitle="Vos offres et l'activité de vos candidatures.">
+    <a routerLink="/recruteur/offres/nouvelle" class="btn btn-primary"><i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Publier une offre</a>
+  </app-page-header>
+
+  @if (!hasCompany()) {
+    <div class="alert alert-warning d-flex flex-wrap justify-content-between align-items-center gap-2" role="status">
+      <span>Créez d'abord votre entreprise : elle est nécessaire pour publier une offre.</span>
+      <a routerLink="/recruteur/entreprise" class="btn btn-warning btn-sm">Créer mon entreprise</a>
+    </div>
+  }
+
+  @if (loading()) {
+    <app-loading />
+  } @else {
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-lg-3"><div class="stat-tile tint-blue"><p class="stat-label">Offres ouvertes</p><p class="stat-value">{{ stats()?.activeOffers ?? 0 }}</p></div></div>
+      <div class="col-6 col-lg-3"><div class="stat-tile tint-green"><p class="stat-label">Offres publiées</p><p class="stat-value">{{ stats()?.totalOffers ?? 0 }}</p></div></div>
+      <div class="col-6 col-lg-3"><div class="stat-tile tint-pink"><p class="stat-label">Candidatures</p><p class="stat-value">{{ stats()?.totalApplications ?? 0 }}</p></div></div>
+      <div class="col-6 col-lg-3"><div class="stat-tile tint-blue"><p class="stat-label">Score moyen</p><p class="stat-value">{{ stats()?.averageScore === null || stats()?.averageScore === undefined ? '—' : (stats()?.averageScore | number: '1.0-0') }}</p></div></div>
+    </div>
+
+    <div class="d-flex flex-wrap gap-3 mb-4" aria-label="Candidatures par statut">
+      @for (s of statuses; track s) {
+        <span class="d-inline-flex align-items-center gap-1"><app-status-badge [status]="s" /> <strong>{{ count(s) }}</strong></span>
+      }
+    </div>
+
+    <section aria-labelledby="my-offers">
+      <h2 id="my-offers" class="h5">Mes offres</h2>
+      @if (offers().length === 0) {
+        <app-empty-state icon="briefcase" title="Aucune offre publiée" message="Publiez votre première offre pour recevoir des candidatures classées.">
+          <a routerLink="/recruteur/offres/nouvelle" class="btn btn-primary">Publier une offre</a>
+        </app-empty-state>
+      } @else {
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <caption class="visually-hidden">Liste de vos offres</caption>
+            <thead>
+              <tr><th scope="col">Offre</th><th scope="col">Statut</th><th scope="col">Publiée le</th><th scope="col" class="text-end">Candidatures</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr>
+            </thead>
+            <tbody>
+              @for (o of offers(); track o.offerId) {
+                <tr>
+                  <td><a [routerLink]="['/offres', o.offerId]">{{ o.title }}</a></td>
+                  <td><span class="badge" [class.text-bg-success]="o.status === 'OPEN'" [class.text-bg-secondary]="o.status === 'CLOSED'">{{ o.status | label: 'offer' }}</span></td>
+                  <td>{{ o.createdAt | date: 'dd/MM/yyyy' }}</td>
+                  <td class="text-end">{{ o.applicationCount }}</td>
+                  <td class="text-end text-nowrap">
+                    <a [routerLink]="['/recruteur/offres', o.offerId, 'candidatures']" class="btn btn-sm btn-primary me-1">Candidatures</a>
+                    @if (o.status === 'OPEN') {
+                      <a [routerLink]="['/recruteur/offres', o.offerId, 'modifier']" class="btn btn-sm btn-outline-secondary me-1">Modifier</a>
+                      <button type="button" class="btn btn-sm btn-outline-danger" (click)="toClose.set(o)">Clôturer</button>
+                    }
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </section>
+  }
+
+  <app-confirm-modal
+    [open]="toClose() !== null"
+    title="Clôturer cette offre ?"
+    [message]="'« ' + (toClose()?.title ?? '') + ' » n\'acceptera plus de candidatures. Les candidatures déjà reçues restent consultables.'"
+    confirmLabel="Clôturer"
+    [danger]="true"
+    [busy]="closing()"
+    (confirmed)="confirmClose()"
+    (cancelled)="toClose.set(null)"
+  />
+</div>

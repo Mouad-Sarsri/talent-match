@@ -1,0 +1,7 @@
+@if (score() !== null && score() !== undefined) {
+  <span class="badge text-bg-{{ tone() }} fs-6" [attr.aria-label]="'Score de matching ' + (score() | number: '1.0-0') + ' sur 100'">
+    {{ score() | number: '1.0-0' }}<small class="opacity-75">/100</small>
+  </span>
+} @else {
+  <span class="badge text-bg-secondary" title="Le score sera calculé dès que possible">Score en attente</span>
+}

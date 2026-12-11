@@ -1,0 +1,19 @@
+.aside-sticky {
+  position: sticky;
+  top: 5.5rem;
+}
+
+.preview-card {
+  padding: 1rem;
+  border: 1px solid var(--tm-border);
+  border-radius: 0.9rem;
+  background: var(--tm-bg);
+}
+
+.min-w-0 {
+  min-width: 0;
+}
+
+.tips li {
+  margin-bottom: 0.5rem;
+}

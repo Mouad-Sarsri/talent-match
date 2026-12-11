@@ -1,0 +1,49 @@
+<article class="card tm-hover-card h-100">
+  <div class="card-body d-flex flex-column p-4">
+    <div class="d-flex align-items-center gap-3 mb-3">
+      <span class="tm-avatar" [style.--hue]="hue()" aria-hidden="true">{{ initials() }}</span>
+      <div class="min-w-0">
+        <h2 class="h6 mb-1 offer-title">
+          <a [routerLink]="['/offres', offer().id]" class="stretched-link text-decoration-none text-reset">{{ offer().title }}</a>
+        </h2>
+        <p class="company small fw-semibold mb-0 text-truncate"><i class="bi bi-building me-1" aria-hidden="true"></i>{{ offer().companyName || 'Entreprise' }}</p>
+      </div>
+    </div>
+
+    <p class="meta tm-muted small d-flex flex-wrap gap-x-3 mb-2">
+      <span><i class="bi bi-check-circle me-1" aria-hidden="true"></i>{{ offer().contractType | label: 'contract' }}</span>
+      <span><i class="bi bi-clock me-1" aria-hidden="true"></i>{{ offer().createdAt | timeAgo }}</span>
+      @if (offer().minYearsExperience; as years) {
+        <span><i class="bi bi-bar-chart me-1" aria-hidden="true"></i>{{ years }}&nbsp;an(s) d'exp.</span>
+      }
+    </p>
+    @if (offer().location) {
+      <p class="meta tm-muted small mb-3"><i class="bi bi-geo-alt me-1" aria-hidden="true"></i>{{ offer().location }}</p>
+    } @else {
+      <p class="mb-3"></p>
+    }
+
+    <div class="d-flex flex-wrap gap-2 mb-3 flex-grow-1 align-content-start">
+      @for (skill of offer().skills.slice(0, 3); track skill.name) {
+        <span class="tm-chip" [class.tm-chip-blue]="skill.mandatory">{{ skill.name }}</span>
+      }
+      @if (offer().skills.length > 3) {
+        <span class="tm-chip tm-chip-gray">+{{ offer().skills.length - 3 }}</span>
+      }
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center border-top pt-3 mt-auto gap-2">
+      <span class="small fw-bold salary">
+        @if (offer().salaryMin || offer().salaryMax) {
+          {{ offer().salaryMin | currency: 'MAD' : 'symbol-narrow' : '1.0-0' }}
+          @if (offer().salaryMax) {
+            – {{ offer().salaryMax | currency: 'MAD' : 'symbol-narrow' : '1.0-0' }}
+          }
+        } @else {
+          <span class="tm-muted fw-normal">Salaire non précisé</span>
+        }
+      </span>
+      <span class="btn btn-primary btn-sm" aria-hidden="true">Voir l'offre</span>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,49 @@
+<div class="row g-3">
+  <div class="col-md-5">
+    <h3 class="h6 text-secondary text-uppercase">Détail du score</h3>
+    @for (part of parts(); track part.label) {
+      <div class="mb-2">
+        <div class="d-flex justify-content-between small">
+          <span>{{ part.label }}@if (part.weight !== null) { <span class="text-secondary"> ({{ part.weight * 100 | number: '1.0-0' }} %)</span> }</span>
+          <span>{{ part.value === null ? 'n/a' : (part.value | number: '1.0-0') }}</span>
+        </div>
+        <div class="progress" role="progressbar" [attr.aria-valuenow]="part.value ?? 0" aria-valuemin="0" aria-valuemax="100" [attr.aria-label]="part.label">
+          <div class="progress-bar" [style.width.%]="part.value ?? 0"></div>
+        </div>
+      </div>
+    }
+    @if (details().requiredYears !== null) {
+      <p class="small text-secondary mb-0">
+        Expérience : {{ details().candidateYears ?? '?' }} an(s) pour {{ details().requiredYears }} demandé(s).
+      </p>
+    }
+  </div>
+  <div class="col-md-7">
+    <h3 class="h6 text-secondary text-uppercase">Compétences</h3>
+    @if (details().matchedRequired.length || details().matchedNiceToHave.length) {
+      <p class="mb-1 small fw-semibold text-success"><i class="bi bi-check-circle" aria-hidden="true"></i> Présentes</p>
+      <p>
+        @for (s of details().matchedRequired; track s) {
+          <span class="badge text-bg-success me-1 mb-1">{{ s }}</span>
+        }
+        @for (s of details().matchedNiceToHave; track s) {
+          <span class="badge text-bg-success-subtle text-success-emphasis me-1 mb-1">{{ s }}</span>
+        }
+      </p>
+    }
+    @if (details().missingRequired.length || details().missingNiceToHave.length) {
+      <p class="mb-1 small fw-semibold text-danger"><i class="bi bi-x-circle" aria-hidden="true"></i> Manquantes</p>
+      <p>
+        @for (s of details().missingRequired; track s) {
+          <span class="badge text-bg-danger me-1 mb-1">{{ s }}</span>
+        }
+        @for (s of details().missingNiceToHave; track s) {
+          <span class="badge text-bg-secondary me-1 mb-1">{{ s }}</span>
+        }
+      </p>
+    }
+    @if (!details().matchedRequired.length && !details().missingRequired.length) {
+      <p class="small text-secondary">Cette offre n'exige aucune compétence précise.</p>
+    }
+  </div>
+</div>

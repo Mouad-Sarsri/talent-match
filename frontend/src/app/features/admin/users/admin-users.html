@@ -1,0 +1,77 @@
+<div class="dash-page">
+  <app-page-header title="Utilisateurs" subtitle="Comptes, rôles et accès." />
+
+  <form class="card card-body mb-4" [formGroup]="filters" (ngSubmit)="search()" role="search">
+    <div class="row g-3 align-items-end">
+      <div class="col-md-6">
+        <label for="u-q" class="form-label">Recherche (e-mail ou nom)</label>
+        <input id="u-q" type="search" class="form-control" formControlName="q" />
+      </div>
+      <div class="col-md-4">
+        <label for="u-role" class="form-label">Rôle</label>
+        <select id="u-role" class="form-select" formControlName="role">
+          <option value="">Tous</option>
+          @for (r of roles; track r) {
+            <option [value]="r">{{ r | label: 'role' }}</option>
+          }
+        </select>
+      </div>
+      <div class="col-md-2 d-grid"><button type="submit" class="btn btn-primary">Filtrer</button></div>
+    </div>
+  </form>
+
+  @if (loading()) {
+    <app-loading />
+  } @else if (error(); as err) {
+    <div class="alert alert-danger" role="alert">{{ err.detail }}</div>
+  } @else if (result(); as page) {
+    @if (page.items.length === 0) {
+      <app-empty-state icon="people" title="Aucun utilisateur trouvé" />
+    } @else {
+      <div class="table-responsive">
+        <table class="table align-middle">
+          <caption class="visually-hidden">Liste des utilisateurs</caption>
+          <thead>
+            <tr><th scope="col">Utilisateur</th><th scope="col">Rôle</th><th scope="col">Inscrit le</th><th scope="col">État</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr>
+          </thead>
+          <tbody>
+            @for (u of page.items; track u.id) {
+              <tr>
+                <td>
+                  <span class="fw-semibold d-block">{{ (u.firstName || '') + ' ' + (u.lastName || '') }}</span>
+                  <small class="text-secondary">{{ u.email }}</small>
+                </td>
+                <td>
+                  <label [for]="'role-' + u.id" class="visually-hidden">Rôle de {{ u.email }}</label>
+                  <select #roleSelect [id]="'role-' + u.id" class="form-select form-select-sm w-auto" [value]="u.role" [disabled]="isMe(u)" (change)="askRole(u, roleSelect)">
+                    @for (r of roles; track r) {
+                      <option [value]="r" [selected]="r === u.role">{{ r | label: 'role' }}</option>
+                    }
+                  </select>
+                </td>
+                <td>{{ u.createdAt | date: 'dd/MM/yyyy' }}</td>
+                <td><span class="badge" [class.text-bg-success]="u.enabled" [class.text-bg-secondary]="!u.enabled">{{ u.enabled ? 'Actif' : 'Désactivé' }}</span></td>
+                <td class="text-end text-nowrap">
+                  <button type="button" class="btn btn-sm btn-outline-secondary me-1" (click)="pending.set({ kind: 'reset', user: u })">Réinit. mot de passe</button>
+                  <button type="button" class="btn btn-sm" [class.btn-outline-danger]="u.enabled" [class.btn-outline-success]="!u.enabled" [disabled]="isMe(u)" (click)="pending.set({ kind: 'toggle', user: u })">
+                    {{ u.enabled ? 'Désactiver' : 'Réactiver' }}
+                  </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <app-pagination [page]="page.page" [totalPages]="page.totalPages" (pageChange)="goToPage($event)" />
+    }
+  }
+
+  <app-confirm-modal
+    [open]="pending() !== null"
+    [title]="title()"
+    [message]="message()"
+    [busy]="busy()"
+    (confirmed)="confirm()"
+    (cancelled)="pending.set(null)"
+  />
+</div>

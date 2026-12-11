@@ -1,0 +1,35 @@
+<div class="container py-4" style="max-width: 640px">
+  <app-page-header title="Mon profil" />
+
+  @if (currentUser.user(); as user) {
+    <dl class="row">
+      <dt class="col-sm-3 text-secondary">E-mail</dt><dd class="col-sm-9">{{ user.email }}</dd>
+      <dt class="col-sm-3 text-secondary">Rôle</dt><dd class="col-sm-9">{{ user.role | label: 'role' }}</dd>
+    </dl>
+
+    <form class="card card-body mb-4" [formGroup]="form" (ngSubmit)="save()" novalidate>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label for="p-first" class="form-label">Prénom</label>
+          <input id="p-first" class="form-control" formControlName="firstName" autocomplete="given-name" [class.is-invalid]="form.controls.firstName.invalid && form.controls.firstName.touched" />
+          <div class="invalid-feedback">Obligatoire (60 caractères maximum).</div>
+        </div>
+        <div class="col-md-6">
+          <label for="p-last" class="form-label">Nom</label>
+          <input id="p-last" class="form-control" formControlName="lastName" autocomplete="family-name" [class.is-invalid]="form.controls.lastName.invalid && form.controls.lastName.touched" />
+          <div class="invalid-feedback">Obligatoire (60 caractères maximum).</div>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary align-self-start mt-3" [disabled]="saving()">Enregistrer</button>
+    </form>
+
+    <div class="d-flex flex-wrap gap-2">
+      <button type="button" class="btn btn-outline-secondary" (click)="openAccount()"><i class="bi bi-shield-lock me-1" aria-hidden="true"></i>Mot de passe et sécurité</button>
+      @if (auth.role() === 'CANDIDATE') {
+        <a routerLink="/candidat/devenir-recruteur" class="btn btn-outline-primary">Devenir recruteur</a>
+      }
+    </div>
+  } @else {
+    <div class="alert alert-warning" role="alert">Votre profil n'a pas pu être chargé. Rechargez la page.</div>
+  }
+</div>
